@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register</title>
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+
+    <div class="box">
+      <div class="logo">My Store</div>
+        <h2>Create Account</h2>
+        <p class="subtitle">Join us and start shopping today</p>
+
+        <div id="messageBox" class="message-box"></div>
+
+        <form id="registerForm" novalidate>
+            <label for="fullName">Full Name</label>
+            <input type="text" id="fullName" placeholder="Enter your full name">
+
+            <label for="email">Email Address</label>
+            <input type="email" id="email" placeholder="example@gmail.com">
+
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" placeholder="01xxxxxxxxx">
+
+            <label for="password">Password</label>
+            <input type="password" id="password" placeholder="At least 6 characters">
+
+            <label for="confirmPassword">Confirm Password</label>
+            <input type="password" id="confirmPassword" placeholder="Repeat your password">
+
+            <button type="submit">Sign Up</button>
+        </form>
+
+        <div class="links">
+            <p>Already have an account? <a href="login.html">Log In</a></p>
+            <p><a href="index.html">Back to Home</a></p>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+</body>
+</html>

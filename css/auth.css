@@ -1,0 +1,141 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: linear-gradient(to bottom right, aliceblue, lavender);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.box {
+    background-color: white;
+    width: 100%;
+    max-width: 410px;
+    padding: 36px 32px;
+    border-radius: 16px;
+    border-top: 5px solid steelblue;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+}
+
+.logo {
+    text-align: center;
+    font-size: 20px;
+    font-weight: bold;
+    color: steelblue;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+}
+
+h2 {
+    text-align: center;
+    color: darkslategray;
+    font-size: 24px;
+    margin-bottom: 6px;
+}
+
+.subtitle {
+    text-align: center;
+    color: slategray;
+    font-size: 14px;
+    margin-bottom: 24px;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    color: darkslategray;
+    margin-bottom: 6px;
+}
+
+input {
+    width: 100%;
+    padding: 12px 14px;
+    margin-bottom: 16px;
+    background-color: ghostwhite;
+    border: 1px solid lightsteelblue;
+    border-radius: 10px;
+    font-size: 14px;
+    color: darkslategray;
+    transition: all 0.2s ease;
+}
+
+input:focus {
+    outline: none;
+    background-color: white;
+    border-color: steelblue;
+    box-shadow: 0 0 0 4px aliceblue;
+}
+
+button {
+    width: 100%;
+    padding: 13px;
+    background: linear-gradient(to right, steelblue, royalblue);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 6px;
+    transition: all 0.2s ease;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(70, 130, 180, 0.35);
+}
+
+.links {
+    text-align: center;
+    margin-top: 22px;
+    padding-top: 16px;
+    border-top: 1px solid whitesmoke;
+    font-size: 14px;
+    color: slategray;
+}
+
+.links p {
+    margin-bottom: 8px;
+}
+
+.links a {
+    color: steelblue;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.links a:hover {
+    text-decoration: underline;
+}
+
+.message-box {
+    display: none;
+    padding: 11px;
+    border-radius: 10px;
+    text-align: center;
+    font-size: 14px;
+    margin-bottom: 16px;
+    font-weight: bold;
+}
+
+.message-box.error {
+    display: block;
+    background-color: mistyrose;
+    color: firebrick;
+    border: 1px solid lightcoral;
+}
+
+.message-box.success {
+    display: block;
+    background-color: honeydew;
+    color: seagreen;
+    border: 1px solid mediumseagreen;
+}
