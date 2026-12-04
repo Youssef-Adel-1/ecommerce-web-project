@@ -1,3 +1,6 @@
+if (localStorage.getItem("haven-theme") === "dark") {
+    document.body.classList.add("dark");
+}
 
 var registerForm = document.getElementById("registerForm");
     
