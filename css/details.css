@@ -1,20 +1,10 @@
-/* ==========================================================
-   details.css — Product Details page (Person 3)
-   Uses the shared site palette from style.css:
-   accent #FEA500 | dark #23262D | light #F7F7F7 | muted #777
-   Every class starts with "pd-" so nothing else is affected.
-   ========================================================== */
-
-/* ---------- Page base ---------- */
 .pd-body {
     background: var(--light);
     color: var(--text);
 }
 
-/* Shared navbar is transparent (it sits on the landing hero),
-   so give it a solid background on this page only. */
 .pd-body .topbar {
-    background: #000; /* same as products page */
+    background: #000;
 }
 
 .pd-body .login-btn {
@@ -27,7 +17,6 @@
     padding: 36px 24px 80px;
 }
 
-/* ---------- Breadcrumb ---------- */
 .pd-breadcrumb {
     display: flex;
     flex-wrap: wrap;
@@ -46,7 +35,6 @@
     color: var(--accent);
 }
 
-/* ---------- Main product block ---------- */
 .pd-product {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -55,7 +43,8 @@
 }
 
 .pd-product[hidden],
-.pd-section[hidden] {
+.pd-section[hidden],
+.pd-not-found[hidden] {
     display: none;
 }
 
@@ -69,7 +58,7 @@
 .pd-gallery img {
     display: block;
     width: 100%;
-    aspect-ratio: 1 / 1;
+    height: 380px;
     object-fit: contain;
 }
 
@@ -85,10 +74,10 @@
     color: #b87400;
     font-size: 12px;
     font-weight: 700;
-    letter-spacing: .06em;
+    letter-spacing: 1px;
     text-transform: uppercase;
     padding: 6px 12px;
-    border-radius: 999px;
+    border-radius: 20px;
 }
 
 .pd-name {
@@ -122,7 +111,6 @@
     color: #555;
 }
 
-/* ---------- Quantity selector ---------- */
 .pd-quantity {
     display: flex;
     align-items: center;
@@ -164,13 +152,6 @@
     font-weight: 700;
     background: transparent;
     color: inherit;
-    -moz-appearance: textfield;
-}
-
-.pd-qty-box input::-webkit-outer-spin-button,
-.pd-qty-box input::-webkit-inner-spin-button {
-    -webkit-appearance: none;
-    margin: 0;
 }
 
 .pd-total {
@@ -183,7 +164,6 @@
     font-size: 20px;
 }
 
-/* ---------- Buttons ---------- */
 .pd-actions {
     display: flex;
     flex-wrap: wrap;
@@ -203,15 +183,11 @@
     font-weight: 700;
     text-decoration: none;
     cursor: pointer;
-    transition: transform .1s, opacity .2s;
+    transition: opacity .2s;
 }
 
 .pd-add-btn:hover {
     opacity: .88;
-}
-
-.pd-add-btn:active {
-    transform: scale(.97);
 }
 
 .pd-cart-link {
@@ -229,14 +205,9 @@
     color: #fff;
 }
 
-/* ---------- Not found ---------- */
 .pd-not-found {
     text-align: center;
     padding: 80px 20px;
-}
-
-.pd-not-found[hidden] {
-    display: none;
 }
 
 .pd-not-found h2 {
@@ -249,7 +220,6 @@
     margin-bottom: 24px;
 }
 
-/* ---------- Sections (specs / reviews / related) ---------- */
 .pd-section {
     margin-top: 64px;
 }
@@ -287,7 +257,7 @@
 
 .pd-reviews {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    grid-template-columns: repeat(2, 1fr);
     gap: 20px;
 }
 
@@ -317,7 +287,7 @@
 
 .pd-related {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    grid-template-columns: repeat(4, 1fr);
     gap: 22px;
 }
 
@@ -341,7 +311,7 @@
 
 .pd-related-card img {
     width: 100%;
-    aspect-ratio: 1 / 1;
+    height: 180px;
     object-fit: contain;
 }
 
@@ -353,7 +323,6 @@
     font-weight: 800;
 }
 
-/* ---------- Dark mode (body.dark is set by main.js) ---------- */
 body.dark.pd-body {
     background: var(--dark);
     color: #F5F5F5;
@@ -424,11 +393,15 @@ body.dark .pd-breadcrumb a {
     color: #aaa;
 }
 
-/* ---------- Responsive ---------- */
 @media (max-width: 900px) {
-    .pd-product {
+    .pd-product,
+    .pd-reviews {
         grid-template-columns: 1fr;
         gap: 28px;
+    }
+
+    .pd-related {
+        grid-template-columns: repeat(2, 1fr);
     }
 
     .pd-name {
@@ -439,6 +412,10 @@ body.dark .pd-breadcrumb a {
 @media (max-width: 600px) {
     .pd-main {
         padding: 24px 16px 60px;
+    }
+
+    .pd-related {
+        grid-template-columns: 1fr;
     }
 
     .pd-name {
