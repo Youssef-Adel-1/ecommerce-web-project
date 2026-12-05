@@ -7,10 +7,10 @@ Full-Stack E-Commerce Web Application
 ## 📁 Folder & File Structure
 Please follow this exact naming convention so all pages link together seamlessly:
 
-- `index.html` -> Landing Page + Shared Navbar & Footer
+- `index.html` -> Landing Page + Shared Navbar & Footer *(Done)*
 - `login.html` -> User Login Page *(Done)*
 - `register.html` -> User Registration Page *(Done)*
-- `products.html` -> Product & Category Page
+- `products.html` -> Product & Category Page *(Done)*
 - `product-details.html` -> Single Product Details Page
 - `cart.html` -> Shopping Cart & Checkout Page
 - `/css/` -> Put your page CSS here (`global.css` for Navbar/Footer, `home.css`, `products.css`, `cart.css`, `auth.css`)
