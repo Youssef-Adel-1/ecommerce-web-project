@@ -120,6 +120,7 @@ body
     background:#fff;
     color:#111;
     text-decoration:none;
+    border-radius: 10px;
     font-size:13px;
     padding:12px 19px
 }
