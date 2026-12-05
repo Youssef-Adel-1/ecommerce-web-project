@@ -247,3 +247,20 @@ body.dark .product-card p,
 body.dark .product-card span {
     color: #cccccc;
 }
+
+/* ---- Added by Person 3 ---- */
+/* Navbar buttons are the same as the landing page (login-btn inherits its color) */
+.topbar .login-btn {
+  color: #fff;
+}
+
+/* Product image / title are links to product-details.html */
+.product-link {
+  color: inherit;
+  text-decoration: none;
+  display: block;
+}
+
+.product-link:hover .title {
+  color: #2563eb;
+}
