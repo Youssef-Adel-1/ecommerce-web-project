@@ -1,0 +1,469 @@
+/* ==========================================================
+   details.css — Product Details page (Person 3)
+   Uses the shared site palette from style.css:
+   accent #FEA500 | dark #23262D | light #F7F7F7 | muted #777
+   Every class starts with "pd-" so nothing else is affected.
+   ========================================================== */
+
+/* ---------- Page base ---------- */
+.pd-body {
+    background: var(--light);
+    color: var(--text);
+}
+
+/* Shared navbar is transparent (it sits on the landing hero),
+   so give it a solid background on this page only. */
+.pd-body .topbar {
+    background: #000; /* same as products page */
+}
+
+.pd-body .login-btn {
+    color: #fff;
+}
+
+.pd-main {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 36px 24px 80px;
+}
+
+/* ---------- Breadcrumb ---------- */
+.pd-breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 28px;
+}
+
+.pd-breadcrumb a {
+    color: var(--muted);
+    text-decoration: none;
+}
+
+.pd-breadcrumb a:hover {
+    color: var(--accent);
+}
+
+/* ---------- Main product block ---------- */
+.pd-product {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: start;
+}
+
+.pd-product[hidden],
+.pd-section[hidden] {
+    display: none;
+}
+
+.pd-gallery {
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, .08);
+    padding: 24px;
+}
+
+.pd-gallery img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+}
+
+.pd-info {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.pd-category {
+    align-self: flex-start;
+    background: rgba(254, 165, 0, .15);
+    color: #b87400;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    padding: 6px 12px;
+    border-radius: 999px;
+}
+
+.pd-name {
+    font-size: 38px;
+    line-height: 1.2;
+}
+
+.pd-rating {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.pd-stars {
+    color: var(--accent);
+    font-size: 18px;
+    letter-spacing: 2px;
+}
+
+.pd-price {
+    font-size: 34px;
+    font-weight: 800;
+    color: var(--text);
+}
+
+.pd-description {
+    font-size: 16px;
+    line-height: 1.8;
+    color: #555;
+}
+
+/* ---------- Quantity selector ---------- */
+.pd-quantity {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.pd-quantity label {
+    font-weight: 700;
+}
+
+.pd-qty-box {
+    display: inline-flex;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #fff;
+}
+
+.pd-qty-box button {
+    width: 42px;
+    height: 44px;
+    border: 0;
+    background: #f0f0f0;
+    font-size: 20px;
+    cursor: pointer;
+    transition: background .2s;
+}
+
+.pd-qty-box button:hover {
+    background: var(--accent);
+}
+
+.pd-qty-box input {
+    width: 60px;
+    height: 44px;
+    border: 0;
+    text-align: center;
+    font-size: 16px;
+    font-weight: 700;
+    background: transparent;
+    color: inherit;
+    -moz-appearance: textfield;
+}
+
+.pd-qty-box input::-webkit-outer-spin-button,
+.pd-qty-box input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.pd-total {
+    font-size: 16px;
+    color: var(--muted);
+}
+
+.pd-total strong {
+    color: var(--text);
+    font-size: 20px;
+}
+
+/* ---------- Buttons ---------- */
+.pd-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+    margin-top: 8px;
+}
+
+.pd-add-btn {
+    display: inline-block;
+    background: var(--accent);
+    color: #111;
+    border: 0;
+    border-radius: 10px;
+    padding: 15px 34px;
+    font-size: 16px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform .1s, opacity .2s;
+}
+
+.pd-add-btn:hover {
+    opacity: .88;
+}
+
+.pd-add-btn:active {
+    transform: scale(.97);
+}
+
+.pd-cart-link {
+    padding: 14px 26px;
+    border: 1.5px solid var(--dark);
+    border-radius: 10px;
+    color: var(--dark);
+    font-weight: 600;
+    text-decoration: none;
+    transition: background .2s, color .2s;
+}
+
+.pd-cart-link:hover {
+    background: var(--dark);
+    color: #fff;
+}
+
+/* ---------- Not found ---------- */
+.pd-not-found {
+    text-align: center;
+    padding: 80px 20px;
+}
+
+.pd-not-found[hidden] {
+    display: none;
+}
+
+.pd-not-found h2 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.pd-not-found p {
+    color: var(--muted);
+    margin-bottom: 24px;
+}
+
+/* ---------- Sections (specs / reviews / related) ---------- */
+.pd-section {
+    margin-top: 64px;
+}
+
+.pd-section h2 {
+    font-size: 28px;
+    margin-bottom: 22px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid rgba(0, 0, 0, .08);
+}
+
+.pd-specs {
+    width: 100%;
+    max-width: 640px;
+    border-collapse: collapse;
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, .06);
+}
+
+.pd-specs th,
+.pd-specs td {
+    padding: 14px 18px;
+    text-align: left;
+    font-size: 15px;
+    border-bottom: 1px solid #eee;
+}
+
+.pd-specs th {
+    width: 40%;
+    background: #fafafa;
+    font-weight: 700;
+}
+
+.pd-reviews {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.pd-review {
+    background: #fff;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, .06);
+}
+
+.pd-review-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.pd-review-head .pd-stars {
+    font-size: 15px;
+}
+
+.pd-review p {
+    color: #555;
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+.pd-related {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 22px;
+}
+
+.pd-related-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    background: #fff;
+    border-radius: 12px;
+    padding: 16px;
+    text-decoration: none;
+    color: inherit;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, .06);
+    transition: transform .2s, box-shadow .2s;
+}
+
+.pd-related-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, .12);
+}
+
+.pd-related-card img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+}
+
+.pd-related-card h3 {
+    font-size: 16px;
+}
+
+.pd-related-card span {
+    font-weight: 800;
+}
+
+/* ---------- Dark mode (body.dark is set by main.js) ---------- */
+body.dark.pd-body {
+    background: var(--dark);
+    color: #F5F5F5;
+}
+
+body.dark .pd-gallery,
+body.dark .pd-review,
+body.dark .pd-related-card,
+body.dark .pd-specs {
+    background: #2D3037;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, .35);
+}
+
+body.dark .pd-specs th {
+    background: #343841;
+}
+
+body.dark .pd-specs th,
+body.dark .pd-specs td {
+    border-bottom-color: #3d414b;
+}
+
+body.dark .pd-price,
+body.dark .pd-total strong {
+    color: #fff;
+}
+
+body.dark .pd-description,
+body.dark .pd-review p {
+    color: #c9c9c9;
+}
+
+body.dark .pd-category {
+    color: var(--accent);
+}
+
+body.dark .pd-qty-box {
+    background: #2D3037;
+    border-color: #4a4f5a;
+}
+
+body.dark .pd-qty-box button {
+    background: #3a3e48;
+    color: #fff;
+}
+
+body.dark .pd-qty-box button:hover {
+    background: var(--accent);
+    color: #111;
+}
+
+body.dark .pd-cart-link {
+    border-color: #F5F5F5;
+    color: #F5F5F5;
+}
+
+body.dark .pd-cart-link:hover {
+    background: #F5F5F5;
+    color: var(--dark);
+}
+
+body.dark .pd-section h2 {
+    border-bottom-color: rgba(255, 255, 255, .12);
+}
+
+body.dark .pd-breadcrumb,
+body.dark .pd-breadcrumb a {
+    color: #aaa;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+    .pd-product {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    .pd-name {
+        font-size: 30px;
+    }
+}
+
+@media (max-width: 600px) {
+    .pd-main {
+        padding: 24px 16px 60px;
+    }
+
+    .pd-name {
+        font-size: 26px;
+    }
+
+    .pd-price {
+        font-size: 28px;
+    }
+
+    .pd-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .pd-add-btn,
+    .pd-cart-link {
+        text-align: center;
+    }
+
+    .pd-section {
+        margin-top: 44px;
+    }
+
+    .pd-section h2 {
+        font-size: 24px;
+    }
+}
