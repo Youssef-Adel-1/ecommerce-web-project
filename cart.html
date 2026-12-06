@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart &amp; Checkout | HAVEN</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&family=Manrope:wght@400;500;600;700&family=Playfair+Display+SC&family=Playfair+Display:wght@400;600;700&family=Raleway:wght@400;700&display=swap" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+    <link href="css/cart.css" rel="stylesheet">
+    <script defer src="js/main.js"></script>
+    <script defer src="js/cart.js"></script>
+</head>
+<body class="cart-body">
+
+    <nav class="topbar">
+        <a class="brand" href="index.html">HAVEN</a>
+        <button aria-expanded="false" aria-label="Open menu" class="mobile-menu" type="button">☰</button>
+        <div class="navlinks">
+            <a href="index.html">Home</a>
+            <a href="index.html#services">Services</a>
+            <a href="index.html#about">About Us</a>
+            <a href="#contact">Contact Us</a>
+            <a href="index.html#collections">Collections</a>
+        </div>
+        <div class="nav-right">
+            <button aria-label="Switch to dark theme" class="theme-toggle" title="Switch theme" type="button">☾</button>
+            <a class="login-btn" href="login.html">Login</a>
+            <a class="book-btn" href="products.html">Continue Shopping</a>
+        </div>
+    </nav>
+
+    <main class="cart-main">
+        <div class="cart-breadcrumb">
+            <a href="index.html">Home</a>
+            <span>/</span>
+            <a href="products.html">Products</a>
+            <span>/</span>
+            <span>Shopping Cart</span>
+        </div>
+
+        <div class="cart-header">
+            <div>
+                <span class="kicker">Your Bag</span>
+                <h1>Shopping Cart</h1>
+            </div>
+            <button type="button" id="clear-cart-btn" class="cart-clear-btn" hidden>Clear Cart</button>
+        </div>
+
+        <!-- Empty Cart State -->
+        <section id="cart-empty" class="cart-empty" hidden>
+            <div class="cart-empty-icon" aria-hidden="true">🛍️</div>
+            <h2>Your cart is currently empty</h2>
+            <p>Looks like you haven't added any everyday essentials yet. Explore our curated collections to get started.</p>
+            <a href="products.html" class="cart-primary-btn">Browse Products</a>
+        </section>
+
+        <!-- Order Confirmation State -->
+        <section id="order-confirmation" class="cart-confirm" hidden>
+            <div class="confirm-badge">✓ Order Confirmed</div>
+            <h2 id="confirm-title">Thank you for your order!</h2>
+            <p id="confirm-subtitle">Your items are being prepared for delivery.</p>
+            <div class="confirm-meta">
+                <div><span>Order Number</span><strong id="confirm-order-id">#HVN-0000</strong></div>
+                <div><span>Deliver To</span><strong id="confirm-address">Alexandria, Egypt</strong></div>
+                <div><span>Payment</span><strong id="confirm-payment">Cash on Delivery</strong></div>
+                <div><span>Total Paid</span><strong id="confirm-total">$0.00</strong></div>
+            </div>
+            <div class="confirm-actions">
+                <a href="products.html" class="cart-primary-btn">Continue Shopping</a>
+                <a href="index.html" class="cart-secondary-btn">Back to Home</a>
+            </div>
+        </section>
+
+        <!-- Active Cart + Checkout Layout -->
+        <div id="cart-workspace" class="cart-layout">
+            <section aria-label="Cart items" class="cart-items-col">
+                <div id="cart-items-list" class="cart-items-list"></div>
+            </section>
+
+            <aside aria-label="Order summary and checkout" class="cart-sidebar">
+                <!-- Price Summary Card -->
+                <div class="cart-card summary-card">
+                    <h2>Order Summary</h2>
+
+                    <div class="promo-box">
+                        <label for="promo-input">Promo Code <small>(try <code>HAVEN10</code>)</small></label>
+                        <div class="promo-row">
+                            <input type="text" id="promo-input" placeholder="Enter code">
+                            <button type="button" id="apply-promo-btn">Apply</button>
+                        </div>
+                        <p id="promo-feedback" class="promo-feedback"></p>
+                    </div>
+
+                    <div class="summary-lines">
+                        <div class="summary-line">
+                            <span>Subtotal (<span id="summary-count">0 items</span>)</span>
+                            <strong id="summary-subtotal">$0.00</strong>
+                        </div>
+                        <div class="summary-line">
+                            <span>Shipping <small id="shipping-hint">(Free over $200)</small></span>
+                            <strong id="summary-shipping">$15.00</strong>
+                        </div>
+                        <div class="summary-line discount-line" id="discount-row" hidden>
+                            <span>Discount (10%)</span>
+                            <strong id="summary-discount">-$0.00</strong>
+                        </div>
+                        <div class="summary-line total-line">
+                            <span>Total</span>
+                            <strong id="summary-total">$0.00</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Checkout Card -->
+                <div class="cart-card checkout-card">
+                    <h2>Checkout</h2>
+
+                    <!-- Shown if NOT logged in -->
+                    <div id="checkout-auth-gate" class="auth-gate" hidden>
+                        <p>Please sign in to your <strong>HAVEN</strong> account to complete your order and track delivery.</p>
+                        <div class="auth-gate-actions">
+                            <a href="login.html?redirect=cart.html" class="cart-primary-btn">Log In to Checkout</a>
+                            <a href="register.html?redirect=cart.html" class="cart-secondary-btn">Create Account</a>
+                        </div>
+                    </div>
+
+                    <!-- Shown if logged in -->
+                    <form id="checkout-form" novalidate hidden>
+                        <p class="checkout-user-banner">Ordering as <strong id="checkout-user-name">Customer</strong></p>
+
+                        <div id="checkout-message" class="checkout-message"></div>
+
+                        <label for="ship-name">Full Name</label>
+                        <input type="text" id="ship-name" placeholder="Your full name">
+
+                        <label for="ship-email">Email Address</label>
+                        <input type="email" id="ship-email" placeholder="example@gmail.com">
+
+                        <label for="ship-phone">Phone Number</label>
+                        <input type="tel" id="ship-phone" placeholder="01xxxxxxxxx">
+
+                        <label for="ship-address">Delivery Address</label>
+                        <input type="text" id="ship-address" placeholder="Street, building, apartment">
+
+                        <label for="ship-city">City</label>
+                        <input type="text" id="ship-city" value="Alexandria">
+
+                        <label for="payment-method">Payment Method</label>
+                        <select id="payment-method">
+                            <option value="Cash on Delivery">Cash on Delivery</option>
+                            <option value="Credit / Debit Card">Credit / Debit Card</option>
+                        </select>
+
+                        <div id="card-fields" class="card-fields" hidden>
+                            <label for="card-number">Card Number</label>
+                            <input type="text" id="card-number" maxlength="19" placeholder="1234 5678 9012 3456">
+                            <div class="card-split">
+                                <div>
+                                    <label for="card-expiry">Expiry</label>
+                                    <input type="text" id="card-expiry" maxlength="5" placeholder="MM/YY">
+                                </div>
+                                <div>
+                                    <label for="card-cvv">CVV</label>
+                                    <input type="password" id="card-cvv" maxlength="4" placeholder="123">
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="cart-primary-btn place-order-btn">Place Order</button>
+                    </form>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <footer id="contact">
+        <div class="footer-main">
+            <a class="footer-logo" href="index.html#home">HAVEN</a>
+            <div>
+                <a href="index.html#home">Home</a>
+                <a href="index.html#services">Services</a>
+                <a href="index.html#about">About Us</a>
+            </div>
+            <div>
+                <a href="#contact">Contact Us</a>
+                <a href="index.html#collections">Collections</a>
+                <a href="#contact">Privacy Policy</a>
+            </div>
+            <div>
+                <b>Contact Info</b>
+                <span>+20 100 555 7777</span>
+                <span>Alexandria, Egypt</span>
+            </div>
+            <div>
+                <span>hello@haven.store</span>
+                <span>support@haven.store</span>
+                <span>orders@haven.store</span>
+            </div>
+        </div>
+        <div class="copyright">
+            <span>&copy; 2026 HAVEN Store. All Rights Reserved.</span>
+            <div class="social-links" aria-label="Social media links">
+                <a class="social-link facebook-social" href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#1877F2" d="M13.5 21v-8.2h2.8l.4-3.2h-3.2V7.5c0-.9.3-1.6 1.6-1.6h1.7V3.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H7.3v3.2h2.8V21h3.4z"/></svg>
+                </a>
+                <a class="social-link instagram-social" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.6" cy="6.7" r="1.2" fill="currentColor"/></svg>
+                </a>
+                <a class="social-link linkedin-social" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#0A66C2" d="M5.2 3.5a2.2 2.2 0 1 0 0 4.4 2.2 2.2 0 0 0 0-4.4ZM3.3 9.4h3.8v11.2H3.3zM9.2 9.4h3.6v1.5h.1a4 4 0 0 1 3.6-1.9c3.9 0 4.6 2.5 4.6 5.7v5.9h-3.8v-5.2c0-1.3 0-3-1.9-3s-2.2 1.4-2.2 2.9v5.3H9.2z"/></svg>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <div aria-atomic="true" aria-live="polite" class="cart-toast" role="status"></div>
+
+</body>
+</html>

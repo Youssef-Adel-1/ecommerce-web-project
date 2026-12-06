@@ -2,7 +2,7 @@
     box-sizing: border-box;
     margin: 0;
     padding: 0;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-family: "Manrope", Arial, sans-serif;
 }
 
 :root {
@@ -35,18 +35,22 @@ body {
 }
 
 .logo {
+    display: block;
     text-align: center;
-    font-size: 22px;
-    font-weight: bold;
+    font-family: "Playfair Display SC", "Playfair Display", Georgia, serif;
+    font-size: 28px;
+    font-weight: 400;
     color: var(--accent);
-    letter-spacing: 1.5px;
-    margin-bottom: 6px;
+    letter-spacing: 2px;
+    text-decoration: none;
+    margin-bottom: 8px;
 }
 
 h2 {
     text-align: center;
+    font-family: "Playfair Display", Georgia, serif;
     color: var(--text);
-    font-size: 24px;
+    font-size: 26px;
     margin-bottom: 6px;
 }
 
@@ -60,7 +64,7 @@ h2 {
 label {
     display: block;
     font-size: 13px;
-    font-weight: bold;
+    font-weight: 700;
     color: var(--text);
     margin-bottom: 6px;
 }
@@ -92,7 +96,7 @@ button {
     border: none;
     border-radius: 10px;
     font-size: 15px;
-    font-weight: bold;
+    font-weight: 700;
     cursor: pointer;
     margin-top: 6px;
     transition: all 0.2s ease;
@@ -119,7 +123,7 @@ button:hover {
 .links a {
     color: var(--accent-hover);
     text-decoration: none;
-    font-weight: bold;
+    font-weight: 700;
 }
 
 .links a:hover {
@@ -133,7 +137,7 @@ button:hover {
     text-align: center;
     font-size: 14px;
     margin-bottom: 16px;
-    font-weight: bold;
+    font-weight: 700;
 }
 
 .message-box.error {
@@ -150,7 +154,6 @@ button:hover {
     border: 1px solid mediumseagreen;
 }
 
-
 body.dark {
     background-color: #23262D;
     color: #F7F7F7;
@@ -158,6 +161,7 @@ body.dark {
 
 body.dark .box {
     background-color: #2C303A;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
 }
 
 body.dark h2,
@@ -165,8 +169,21 @@ body.dark label {
     color: #F7F7F7;
 }
 
+body.dark .subtitle,
+body.dark .links {
+    color: #b8bcc4;
+}
+
+body.dark .links {
+    border-top-color: #3d414b;
+}
+
 body.dark input {
     background-color: #23262D;
-    border-color: #444;
+    border-color: #444954;
     color: #F7F7F7;
+}
+
+body.dark input:focus {
+    background-color: #1f2229;
 }
