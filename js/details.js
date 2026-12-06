@@ -20,19 +20,19 @@ const products = [
         ]
     },
     {
-        id: 3, slug: "watch", name: "Classic Watch", category: "Clothes",
+        id: 3, slug: "watch", name: "Classic Watch", category: "Fashion",
         price: 250, image: "images/watch.jpg", rating: 4.6,
-        description: "A timeless white-dial watch with a mercury battery movement. Elegant enough for the office, simple enough for every day.",
-        specs: { Brand: "HAVEN Select", Movement: "Quartz (mercury battery)", Dial: "Classic white", Warranty: "2 years" },
+        description: "A timeless white-dial watch with a precision quartz movement. Elegant enough for the office, simple enough for every day.",
+        specs: { Brand: "HAVEN Select", Movement: "Quartz", Dial: "Classic white", Warranty: "2 years" },
         reviews: [
             { name: "Mona H.", rating: 5, text: "Looks even better in person. I get compliments all the time." },
             { name: "Youssef T.", rating: 4, text: "Light and stylish. The strap is very comfortable." }
         ]
     },
     {
-        id: 4, slug: "chair", name: "Chair", category: "Kitchen",
+        id: 4, slug: "chair", name: "Chair", category: "Home & Kitchen",
         price: 50, image: "images/chair.jpg", rating: 4.1,
-        description: "A sturdy and comfortable chair that fits any dining table or kitchen corner. Easy to clean and simple to assemble.",
+        description: "A sturdy and comfortable wooden-frame chair that fits any dining table or living corner. Easy to clean and simple to assemble.",
         specs: { Brand: "HAVEN Home", Material: "Wood and fabric", "Max load": "120 kg", Warranty: "6 months" },
         reviews: [
             { name: "Hala R.", rating: 4, text: "Solid and comfortable. Assembly took ten minutes." },
@@ -50,9 +50,9 @@ const products = [
         ]
     },
     {
-        id: 6, slug: "red-sneakers", name: "Red Sneakers", category: "Clothes",
+        id: 6, slug: "red-sneakers", name: "Red Sneakers", category: "Fashion",
         price: 199, image: "images/red-sneakers.jpg", rating: 4.5,
-        description: "Bold red sneakers with a cushioned sole and breathable fabric. Made to stand out while keeping your feet comfortable all day.",
+        description: "Bold red sneakers with a cushioned sole and breathable mesh. Made to stand out while keeping your feet comfortable all day.",
         specs: { Brand: "HAVEN Wear", Material: "Mesh and rubber", Sizes: "38 – 45", Warranty: "6 months" },
         reviews: [
             { name: "Dina E.", rating: 5, text: "Super comfortable and the color is gorgeous." },
@@ -60,7 +60,7 @@ const products = [
         ]
     },
     {
-        id: 7, slug: "coffee-maker", name: "Coffee Maker", category: "Kitchen",
+        id: 7, slug: "coffee-maker", name: "Coffee Maker", category: "Home & Kitchen",
         price: 299, image: "images/CoffeMaker.png", rating: 4.7,
         description: "Brew fresh, hot coffee in minutes. Programmable timer and a keep-warm plate so your morning coffee is always ready.",
         specs: { Brand: "HAVEN Home", Capacity: "1.5 liters", Power: "1000 W", Warranty: "2 years" },
@@ -70,7 +70,7 @@ const products = [
         ]
     },
     {
-        id: 8, slug: "shirt", name: "Men Shirt", category: "Clothes",
+        id: 8, slug: "shirt", name: "Men Shirt", category: "Fashion",
         price: 120, image: "images/Shirt.png", rating: 4.2,
         description: "A classic men's shirt made from soft, breathable cotton. A clean cut that works with jeans or a suit.",
         specs: { Brand: "HAVEN Wear", Material: "100% cotton", Sizes: "S – XXL", Care: "Machine washable" },
@@ -90,7 +90,7 @@ const products = [
         ]
     },
     {
-        id: 10, slug: "kettle", name: "Kettle", category: "Kitchen",
+        id: 10, slug: "kettle", name: "Kettle", category: "Home & Kitchen",
         price: 60, image: "images/Kettle.png", rating: 4.3,
         description: "A fast-boiling electric kettle with auto shut-off. Boils a full jug in just a few minutes.",
         specs: { Brand: "HAVEN Home", Capacity: "1.7 liters", Power: "2200 W", Warranty: "1 year" },
@@ -106,47 +106,15 @@ function formatPrice(price) {
 }
 
 function getStars(rating) {
-    let full = Math.round(rating);
+    const full = Math.round(rating);
     return "★★★★★".slice(0, full) + "☆☆☆☆☆".slice(0, 5 - full);
-}
-
-function showToast(message) {
-    let toast = document.querySelector(".cart-toast");
-    if (!toast) return;
-    toast.textContent = message;
-    toast.classList.add("show");
-    setTimeout(function () {
-        toast.classList.remove("show");
-    }, 2500);
-}
-
-function addToCart(product, quantity) {
-    let cart = JSON.parse(localStorage.getItem("cart")) || [];
-    let existing = cart.find(function (item) {
-        return item.id === product.id;
-    });
-
-    if (existing) {
-        existing.quantity += quantity;
-    } else {
-        cart.push({
-            id: product.id,
-            name: product.name,
-            price: product.price,
-            image: product.image,
-            category: product.category,
-            quantity: quantity
-        });
-    }
-
-    localStorage.setItem("cart", JSON.stringify(cart));
 }
 
 function displayProduct(product) {
     document.title = product.name + " | HAVEN";
     document.getElementById("pd-crumb-name").textContent = product.name;
 
-    let img = document.getElementById("pd-image");
+    const img = document.getElementById("pd-image");
     img.src = product.image;
     img.alt = product.name;
 
@@ -155,61 +123,62 @@ function displayProduct(product) {
     document.getElementById("pd-price").textContent = formatPrice(product.price);
     document.getElementById("pd-description").textContent = product.description;
 
-    let ratingBox = document.getElementById("pd-rating");
+    const ratingBox = document.getElementById("pd-rating");
     ratingBox.querySelector(".pd-stars").textContent = getStars(product.rating);
     ratingBox.querySelector(".pd-rating-text").textContent =
         product.rating.toFixed(1) + " (" + product.reviews.length + " reviews)";
 
-    let specsBody = document.getElementById("pd-specs").querySelector("tbody");
+    const specsBody = document.getElementById("pd-specs").querySelector("tbody");
     specsBody.innerHTML = "";
-    for (let key in product.specs) {
-        specsBody.innerHTML += "<tr><th>" + key + "</th><td>" + product.specs[key] + "</td></tr>";
+    for (const key in product.specs) {
+        specsBody.innerHTML +=
+            "<tr><th>" + key + "</th><td>" + product.specs[key] + "</td></tr>";
     }
 
-    let reviewsBox = document.getElementById("pd-reviews");
+    const reviewsBox = document.getElementById("pd-reviews");
     reviewsBox.innerHTML = "";
-    product.reviews.forEach(function (r) {
+    product.reviews.forEach((r) => {
         reviewsBox.innerHTML +=
             '<div class="pd-review">' +
                 '<div class="pd-review-head">' +
-                    '<strong>' + r.name + '</strong>' +
-                    '<span class="pd-stars">' + getStars(r.rating) + '</span>' +
-                '</div>' +
-                '<p>' + r.text + '</p>' +
-            '</div>';
+                    "<strong>" + r.name + "</strong>" +
+                    '<span class="pd-stars">' + getStars(r.rating) + "</span>" +
+                "</div>" +
+                "<p>" + r.text + "</p>" +
+            "</div>";
     });
 
-    let relatedBox = document.getElementById("pd-related");
+    const relatedBox = document.getElementById("pd-related");
     relatedBox.innerHTML = "";
-    let sameCategory = products.filter(function (p) {
-        return p.id !== product.id && p.category === product.category;
-    });
-    let otherProducts = products.filter(function (p) {
-        return p.id !== product.id && p.category !== product.category;
-    });
-    let relatedList = sameCategory.concat(otherProducts).slice(0, 4);
+    const sameCategory = products.filter(
+        (p) => p.id !== product.id && p.category === product.category
+    );
+    const otherProducts = products.filter(
+        (p) => p.id !== product.id && p.category !== product.category
+    );
+    const relatedList = sameCategory.concat(otherProducts).slice(0, 4);
 
-    relatedList.forEach(function (p) {
+    relatedList.forEach((p) => {
         relatedBox.innerHTML +=
             '<a class="pd-related-card" href="product-details.html?id=' + p.id + '">' +
                 '<img src="' + p.image + '" alt="' + p.name + '">' +
-                '<h3>' + p.name + '</h3>' +
-                '<span>' + formatPrice(p.price) + '</span>' +
-            '</a>';
+                "<h3>" + p.name + "</h3>" +
+                "<span>" + formatPrice(p.price) + "</span>" +
+            "</a>";
     });
 }
 
-document.addEventListener("DOMContentLoaded", function () {
-    let params = new URLSearchParams(window.location.search);
-    let urlId = params.get("id");
+document.addEventListener("DOMContentLoaded", () => {
+    const params = new URLSearchParams(window.location.search);
+    const urlId = params.get("id");
 
     let product;
     if (!urlId) {
         product = products[0];
     } else {
-        product = products.find(function (p) {
-            return String(p.id) === urlId || p.slug === urlId;
-        });
+        product = products.find(
+            (p) => String(p.id) === urlId || p.slug === urlId
+        );
     }
 
     if (!product) {
@@ -223,34 +192,48 @@ document.addEventListener("DOMContentLoaded", function () {
 
     displayProduct(product);
 
-    let qtyInput = document.getElementById("pd-qty");
-    let totalText = document.getElementById("pd-total");
+    const qtyInput = document.getElementById("pd-qty");
+    const totalText = document.getElementById("pd-total");
 
     function updateTotal() {
-        let qty = parseInt(qtyInput.value);
-        if (isNaN(qty) || qty < 1) qty = 1;
+        let qty = Number.parseInt(qtyInput.value, 10);
+        if (Number.isNaN(qty) || qty < 1) qty = 1;
         if (qty > 10) qty = 10;
         qtyInput.value = qty;
         totalText.textContent = formatPrice(product.price * qty);
     }
 
-    document.getElementById("pd-minus").addEventListener("click", function () {
+    updateTotal();
+
+    document.getElementById("pd-minus").addEventListener("click", () => {
         qtyInput.value = Number(qtyInput.value) - 1;
         updateTotal();
     });
 
-    document.getElementById("pd-plus").addEventListener("click", function () {
+    document.getElementById("pd-plus").addEventListener("click", () => {
         qtyInput.value = Number(qtyInput.value) + 1;
         updateTotal();
     });
 
     qtyInput.addEventListener("change", updateTotal);
 
-    document.getElementById("pd-add").addEventListener("click", function () {
+    document.getElementById("pd-add").addEventListener("click", () => {
         updateTotal();
-        let qty = Number(qtyInput.value);
-        addToCart(product, qty);
-        showToast(qty + " × " + product.name + " added to your cart.");
+        const qty = Number(qtyInput.value);
+        if (window.HAVEN) {
+            const result = window.HAVEN.addToCart(product, qty);
+            if (result.added === 0) {
+                window.HAVEN.showToast(
+                    "Maximum quantity (" + result.maxQuantity + ") reached for " + product.name + "."
+                );
+            } else if (result.capped) {
+                window.HAVEN.showToast(
+                    "Only " + result.added + " × " + product.name + " added (maximum " + result.maxQuantity + " per item)."
+                );
+            } else {
+                window.HAVEN.showToast(result.added + " × " + product.name + " added to your cart.");
+            }
+        }
         qtyInput.value = 1;
         updateTotal();
     });

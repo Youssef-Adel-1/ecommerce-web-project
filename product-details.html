@@ -4,6 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Product Details | HAVEN</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&family=Manrope:wght@400;500;600;700&family=Playfair+Display+SC&family=Playfair+Display:wght@400;600;700&family=Raleway:wght@400;700&display=swap" rel="stylesheet">
     <link href="css/style.css" rel="stylesheet">
     <link href="css/details.css" rel="stylesheet">
     <script defer src="js/main.js"></script>
@@ -13,7 +16,7 @@
 
     <nav class="topbar">
         <a class="brand" href="index.html">HAVEN</a>
-        <button class="mobile-menu" type="button">☰</button>
+        <button aria-expanded="false" aria-label="Open menu" class="mobile-menu" type="button">☰</button>
         <div class="navlinks">
             <a href="index.html">Home</a>
             <a href="index.html#services">Services</a>
@@ -22,9 +25,9 @@
             <a href="index.html#collections">Collections</a>
         </div>
         <div class="nav-right">
-            <button class="theme-toggle" title="Switch theme" type="button">☾</button>
+            <button aria-label="Switch to dark theme" class="theme-toggle" title="Switch theme" type="button">☾</button>
             <a class="login-btn" href="login.html">Login</a>
-            <a class="book-btn" href="products.html">Shop Now</a>
+            <a class="book-btn cart-nav-btn" href="cart.html">Cart (<span class="cart-count">0</span>)</a>
         </div>
     </nav>
 
@@ -41,16 +44,16 @@
         <section class="pd-product" id="pd-product">
 
             <div class="pd-gallery">
-                <img id="pd-image" src="images/AirPods.png" alt="AirPods wireless">
+                <img id="pd-image" src="images/AirPods.png" alt="AirPods Wireless">
             </div>
 
             <div class="pd-info">
                 <span class="pd-category" id="pd-category">Electronics</span>
-                <h1 class="pd-name" id="pd-name">AirPods wireless</h1>
+                <h1 class="pd-name" id="pd-name">AirPods Wireless</h1>
 
                 <div class="pd-rating" id="pd-rating">
                     <span class="pd-stars">★★★★☆</span>
-                    <span class="pd-rating-text">4.5 (128 reviews)</span>
+                    <span class="pd-rating-text">4.5 (2 reviews)</span>
                 </div>
 
                 <p class="pd-price" id="pd-price">$199.00</p>
@@ -149,21 +152,21 @@
         </div>
         <div class="copyright">
             <span>&copy; 2026 HAVEN Store. All Rights Reserved.</span>
-            <div class="social-links">
-                <a class="social-link facebook-social" href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" title="Facebook">
-                    <svg viewBox="0 0 24 24"><path fill="#1877F2" d="M13.5 21v-8.2h2.8l.4-3.2h-3.2V7.5c0-.9.3-1.6 1.6-1.6h1.7V3.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H7.3v3.2h2.8V21h3.4z"/></svg>
+            <div class="social-links" aria-label="Social media links">
+                <a class="social-link facebook-social" href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#1877F2" d="M13.5 21v-8.2h2.8l.4-3.2h-3.2V7.5c0-.9.3-1.6 1.6-1.6h1.7V3.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H7.3v3.2h2.8V21h3.4z"/></svg>
                 </a>
-                <a class="social-link instagram-social" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" title="Instagram">
-                    <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.6" cy="6.7" r="1.2" fill="currentColor"/></svg>
+                <a class="social-link instagram-social" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.6" cy="6.7" r="1.2" fill="currentColor"/></svg>
                 </a>
-                <a class="social-link linkedin-social" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" title="LinkedIn">
-                    <svg viewBox="0 0 24 24"><path fill="#0A66C2" d="M5.2 3.5a2.2 2.2 0 1 0 0 4.4 2.2 2.2 0 0 0 0-4.4ZM3.3 9.4h3.8v11.2H3.3zM9.2 9.4h3.6v1.5h.1a4 4 0 0 1 3.6-1.9c3.9 0 4.6 2.5 4.6 5.7v5.9h-3.8v-5.2c0-1.3 0-3-1.9-3s-2.2 1.4-2.2 2.9v5.3H9.2z"/></svg>
+                <a class="social-link linkedin-social" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#0A66C2" d="M5.2 3.5a2.2 2.2 0 1 0 0 4.4 2.2 2.2 0 0 0 0-4.4ZM3.3 9.4h3.8v11.2H3.3zM9.2 9.4h3.6v1.5h.1a4 4 0 0 1 3.6-1.9c3.9 0 4.6 2.5 4.6 5.7v5.9h-3.8v-5.2c0-1.3 0-3-1.9-3s-2.2 1.4-2.2 2.9v5.3H9.2z"/></svg>
                 </a>
             </div>
         </div>
     </footer>
 
-    <div class="cart-toast"></div>
+    <div aria-atomic="true" aria-live="polite" class="cart-toast" role="status"></div>
 
 </body>
 </html>

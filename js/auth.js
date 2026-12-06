@@ -1,117 +1,147 @@
+/* HAVEN authentication (login and registration) */
+
 if (localStorage.getItem("haven-theme") === "dark") {
     document.body.classList.add("dark");
 }
 
-var registerForm = document.getElementById("registerForm");
-    
-if (registerForm != null) {
+function getSafeRedirect() {
+    const params = new URLSearchParams(window.location.search);
+    const target = params.get("redirect") || "";
+    const allowed = ["index.html", "products.html", "product-details.html", "cart.html"];
+    return allowed.includes(target) ? target : "";
+}
 
+const redirectTarget = getSafeRedirect();
+
+if (redirectTarget) {
+    const toRegister = document.getElementById("toRegisterLink");
+    const toLogin = document.getElementById("toLoginLink");
+    if (toRegister) {
+        toRegister.href = "register.html?redirect=" + encodeURIComponent(redirectTarget);
+    }
+    if (toLogin) {
+        toLogin.href = "login.html?redirect=" + encodeURIComponent(redirectTarget);
+    }
+}
+
+function getSavedUsers() {
+    try {
+        const list = JSON.parse(localStorage.getItem("users"));
+        return Array.isArray(list) ? list : [];
+    } catch {
+        return [];
+    }
+}
+
+function showAuthMessage(box, text, type) {
+    box.textContent = text;
+    box.className = "message-box " + type;
+}
+
+const registerForm = document.getElementById("registerForm");
+
+if (registerForm) {
     registerForm.onsubmit = function (event) {
-        event.preventDefault(); 
+        event.preventDefault();
 
-        var fullName = document.getElementById("fullName").value;
-        var email = document.getElementById("email").value;
-        var phone = document.getElementById("phone").value;
-        var password = document.getElementById("password").value;
-        var confirmPassword = document.getElementById("confirmPassword").value;
-        var messageBox = document.getElementById("messageBox");
+        const fullName = document.getElementById("fullName").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const phone = document.getElementById("phone").value.trim();
+        const password = document.getElementById("password").value;
+        const confirmPassword = document.getElementById("confirmPassword").value;
+        const messageBox = document.getElementById("messageBox");
 
-        if (fullName == "" || email == "" || phone == "" || password == "") {
-            messageBox.textContent = "Please fill in all fields.";
-            messageBox.className = "message-box error";
+        if (!fullName || !email || !phone || !password) {
+            showAuthMessage(messageBox, "Please fill in all fields.", "error");
+            return;
+        }
+
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            showAuthMessage(messageBox, "Please enter a valid email address.", "error");
+            return;
+        }
+
+        if (phone.replace(/\D/g, "").length < 10) {
+            showAuthMessage(messageBox, "Please enter a valid phone number.", "error");
             return;
         }
 
         if (password.length < 6) {
-            messageBox.textContent = "Password must be at least 6 characters.";
-            messageBox.className = "message-box error";
+            showAuthMessage(messageBox, "Password must be at least 6 characters.", "error");
             return;
         }
 
-        if (password != confirmPassword) {
-            messageBox.textContent = "Passwords do not match.";
-            messageBox.className = "message-box error";
+        if (password !== confirmPassword) {
+            showAuthMessage(messageBox, "Passwords do not match.", "error");
             return;
         }
 
-        var savedUsersText = localStorage.getItem("users");
-        var usersList = [];
+        const usersList = getSavedUsers();
+        const emailLower = email.toLowerCase();
 
-        if (savedUsersText != null) {
-            usersList = JSON.parse(savedUsersText); 
+        const alreadyExists = usersList.some(
+            (u) => (u.email || "").toLowerCase() === emailLower
+        );
+
+        if (alreadyExists) {
+            showAuthMessage(messageBox, "This email is already registered.", "error");
+            return;
         }
 
-        for (var i = 0; i < usersList.length; i++) {
-            if (usersList[i].email == email) {
-                messageBox.textContent = "This email is already registered.";
-                messageBox.className = "message-box error";
-                return;
-            }
-        }
-
-        var newUser = {
+        usersList.push({
             fullName: fullName,
             email: email,
             phone: phone,
             password: password
-        };
+        });
+        localStorage.setItem("users", JSON.stringify(usersList));
 
-        usersList.push(newUser);
-        localStorage.setItem("users", JSON.stringify(usersList)); 
+        showAuthMessage(messageBox, "Account created! Redirecting to login...", "success");
 
-        messageBox.textContent = "Account created! Going to login...";
-        messageBox.className = "message-box success";
+        const nextLoginUrl = redirectTarget
+            ? "login.html?redirect=" + encodeURIComponent(redirectTarget)
+            : "login.html";
 
-        setTimeout(function () {window.location.href = "login.html";}, 1500);
+        setTimeout(function () {
+            window.location.href = nextLoginUrl;
+        }, 1200);
     };
 }
 
+const loginForm = document.getElementById("loginForm");
 
-var loginForm = document.getElementById("loginForm");
-
-if (loginForm != null) {
-
+if (loginForm) {
     loginForm.onsubmit = function (event) {
         event.preventDefault();
 
-        var loginEmail = document.getElementById("loginEmail").value;
-        var loginPassword = document.getElementById("loginPassword").value;
-        var messageBox = document.getElementById("messageBox");
+        const loginEmail = document.getElementById("loginEmail").value.trim();
+        const loginPassword = document.getElementById("loginPassword").value;
+        const messageBox = document.getElementById("messageBox");
 
-        if (loginEmail == "" || loginPassword == "") {
-            messageBox.textContent = "Please enter email and password.";
-            messageBox.className = "message-box error";
+        if (!loginEmail || !loginPassword) {
+            showAuthMessage(messageBox, "Please enter email and password.", "error");
             return;
         }
 
-        var savedUsersText = localStorage.getItem("users");
-        var usersList = [];
+        const usersList = getSavedUsers();
+        const emailLower = loginEmail.toLowerCase();
 
-        if (savedUsersText != null) {
-            usersList = JSON.parse(savedUsersText);
-        }
+        const foundUser = usersList.find(
+            (u) =>
+                (u.email || "").toLowerCase() === emailLower &&
+                u.password === loginPassword
+        );
 
-        var foundUser = null;
-
-        for (var i = 0; i < usersList.length; i++) {
-            if (usersList[i].email == loginEmail && usersList[i].password == loginPassword) {
-                foundUser = usersList[i];
-                break;
-            }
-        }
-
-        if (foundUser != null) {
+        if (foundUser) {
             localStorage.setItem("currentUser", JSON.stringify(foundUser));
+            showAuthMessage(messageBox, "Welcome back, " + foundUser.fullName + "!", "success");
 
-            messageBox.textContent = "Welcome back, " + foundUser.fullName + "!";
-            messageBox.className = "message-box success";
-
+            const destination = redirectTarget || "index.html";
             setTimeout(function () {
-                window.location.href = "index.html";
-            }, 1200);
+                window.location.href = destination;
+            }, 1000);
         } else {
-            messageBox.textContent = "Wrong email or password.";
-            messageBox.className = "message-box error";
+            showAuthMessage(messageBox, "Wrong email or password.", "error");
         }
     };
 }

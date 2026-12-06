@@ -7,6 +7,9 @@
   <title>
    HAVEN &mdash; Discover Your Everyday
   </title>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&family=Manrope:wght@400;500;600;700&family=Old+Standard+TT&family=Playfair+Display+SC&family=Playfair+Display:wght@400;600;700&family=Raleway:wght@400;700&display=swap" rel="stylesheet"/>
   <link href="css/style.css" rel="stylesheet"/>
   <script defer="" src="js/main.js">
   </script>
@@ -39,16 +42,16 @@
       </a>
      </div>
      <div class="nav-right">
-  <button aria-label="Switch to dark theme" class="theme-toggle" title="Switch theme" type="button">
-    ☾
-  </button>
-  <a class="login-btn" href="login.html">
-    Login
-  </a>
-  <a class="book-btn" href="products.html">
-    Shop Now
-  </a>
-</div>
+      <button aria-label="Switch to dark theme" class="theme-toggle" title="Switch theme" type="button">
+       ☾
+      </button>
+      <a class="login-btn" href="login.html">
+       Login
+      </a>
+      <a class="book-btn" href="products.html">
+       Shop Now
+      </a>
+     </div>
     </nav>
     <div class="hero-copy">
      <h1>
@@ -94,25 +97,25 @@
      </p>
     </section>
     <section aria-label="Shop categories" class="category-row" id="collections">
-     <a aria-label="Shop Footwear" class="category" href="products.html">
+     <a aria-label="Shop Footwear" class="category" href="products.html?category=fashion">
       <img alt="Running shoes" loading="lazy" src="images/red-sneakers.jpg"/>
       <span>
        Footwear
       </span>
      </a>
-     <a aria-label="Shop Accessories" class="category" href="products.html">
+     <a aria-label="Shop Accessories" class="category" href="products.html?category=fashion">
       <img alt="Classic wristwatch" loading="lazy" src="images/watch.jpg"/>
       <span>
        Accessories
       </span>
      </a>
-     <a aria-label="Shop Home &amp; Living" class="category" href="products.html">
+     <a aria-label="Shop Home &amp; Living" class="category" href="products.html?category=home">
       <img alt="Modern home furniture" loading="lazy" src="images/chair.jpg"/>
       <span>
        Home &amp; Living
       </span>
      </a>
-     <a aria-label="Shop Electronics" class="category" href="products.html">
+     <a aria-label="Shop Electronics" class="category" href="products.html?category=electronics">
       <img alt="Wireless headphones" loading="lazy" src="images/headphones.jpg"/>
       <span>
        Electronics
@@ -138,7 +141,7 @@
        </svg>
       </b>
       <h3>
-       Wi-Fi
+       24/7 Shopping
       </h3>
       <p>
        Stay connected with a smooth and reliable online shopping experience, wherever you are.
@@ -294,38 +297,22 @@
       <h2>
        Unmatched Quality, Trust, And Service
       </h2>
-      <details>
-       <summary>
-        What makes Haven different?
-       </summary>
-       <p>
-        We bring useful design, considered quality, and a simple shopping experience together in one place.
-       </p>
-      </details>
-      <details>
-       <summary>
-        Are products carefully selected?
-       </summary>
-       <p>
-        Our collection focuses on practical, well-designed products for everyday life.
-       </p>
-      </details>
-      <details>
-       <summary>
-        Do you offer easy returns?
-       </summary>
-       <p>
-        Eligible purchases can be returned through our straightforward returns process.
-       </p>
-      </details>
-      <details open="">
-       <summary>
-        How can I shop?
-       </summary>
-       <p>
-        Explore the collections, choose your favourite items, and place your order through our simple shopping experience.
-       </p>
-      </details>
+    <details name="faq">
+        <summary>What makes Haven different?</summary>
+        <p>We bring useful design, considered quality, and a simple shopping experience together in one place.</p>
+    </details>
+    <details name="faq">
+        <summary>Are products carefully selected?</summary>
+        <p>Our collection focuses on practical, well-designed products for everyday life.</p>
+    </details>
+    <details name="faq">
+        <summary>Do you offer easy returns?</summary>
+        <p>Eligible purchases can be returned through our straightforward returns process.</p>
+    </details>
+    <details name="faq" open>
+        <summary>How can I shop?</summary>
+        <p>Explore the collections, choose your favourite items, and place your order through our simple shopping experience.</p>
+    </details>
      </div>
     </section>
     <section class="testimonials section" id="reviews">
@@ -347,33 +334,33 @@
        </button>
       </div>
      </div>
-     <div class="review-cards" id="review-cards" aria-live="polite">
+     <div aria-live="polite" class="review-cards" id="review-cards">
       <article class="review is-visible">
-       <div class="review-person"><img alt="Customer portrait of Stephen" loading="lazy" src="images/customer-12.jpg"/><div><h3>Stephen</h3><small>Local Guide &middot; 27 reviews</small></div><span class="google"><svg class="google-mark" viewBox="0 0 48 48" role="img" aria-label="Google"><path fill="#4285F4" d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11c-.5 2.5-1.9 4.6-4 6v5h6.5c3.8-3.5 6.1-8.6 6.1-14.7z"/><path fill="#34A853" d="M24 44c5.4 0 10-1.8 13.3-4.8l-6.5-5c-1.8 1.2-4.1 2-6.8 2-5.2 0-9.6-3.5-11.2-8.2H6.1v5.2C9.4 39.6 16.2 44 24 44z"/><path fill="#FBBC05" d="M12.8 28c-.4-1.2-.7-2.6-.7-4s.2-2.8.7-4v-5.2H6.1C4.7 17.6 4 20.7 4 24s.7 6.4 2.1 9.2l6.7-5.2z"/><path fill="#EA4335" d="M24 11.8c2.9 0 5.5 1 7.6 3l5.7-5.7C33.9 5.8 29.4 4 24 4 16.2 4 9.4 8.4 6.1 14.8l6.7 5.2c1.6-4.7 6-8.2 11.2-8.2z"/></svg></span></div>
+       <div class="review-person"><img alt="Customer portrait of Stephen" loading="lazy" src="images/customer-12.jpg"/><div><h3>Stephen</h3><small>Local Guide &middot; 27 reviews</small></div><span class="google"><svg aria-label="Google" class="google-mark" role="img" viewbox="0 0 48 48"><path d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11c-.5 2.5-1.9 4.6-4 6v5h6.5c3.8-3.5 6.1-8.6 6.1-14.7z" fill="#4285F4"/><path d="M24 44c5.4 0 10-1.8 13.3-4.8l-6.5-5c-1.8 1.2-4.1 2-6.8 2-5.2 0-9.6-3.5-11.2-8.2H6.1v5.2C9.4 39.6 16.2 44 24 44z" fill="#34A853"/><path d="M12.8 28c-.4-1.2-.7-2.6-.7-4s.2-2.8.7-4v-5.2H6.1C4.7 17.6 4 20.7 4 24s.7 6.4 2.1 9.2l6.7-5.2z" fill="#FBBC05"/><path d="M24 11.8c2.9 0 5.5 1 7.6 3l5.7-5.7C33.9 5.8 29.4 4 24 4 16.2 4 9.4 8.4 6.1 14.8l6.7 5.2c1.6-4.7 6-8.2 11.2-8.2z" fill="#EA4335"/></svg></span></div>
        <div class="stars">&starf;&starf;&starf;&starf;&starf;</div>
        <p>The service was impressive, the products arrived in great condition, and the team was incredibly approachable.</p>
       </article>
       <article class="review is-visible">
-       <div class="review-person"><img alt="Customer portrait of Robert" loading="lazy" src="images/customer-13.jpg"/><div><h3>Robert</h3><small>Local Guide &middot; 27 reviews</small></div><span class="google"><svg class="google-mark" viewBox="0 0 48 48" role="img" aria-label="Google"><path fill="#4285F4" d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11c-.5 2.5-1.9 4.6-4 6v5h6.5c3.8-3.5 6.1-8.6 6.1-14.7z"/><path fill="#34A853" d="M24 44c5.4 0 10-1.8 13.3-4.8l-6.5-5c-1.8 1.2-4.1 2-6.8 2-5.2 0-9.6-3.5-11.2-8.2H6.1v5.2C9.4 39.6 16.2 44 24 44z"/><path fill="#FBBC05" d="M12.8 28c-.4-1.2-.7-2.6-.7-4s.2-2.8.7-4v-5.2H6.1C4.7 17.6 4 20.7 4 24s.7 6.4 2.1 9.2l6.7-5.2z"/><path fill="#EA4335" d="M24 11.8c2.9 0 5.5 1 7.6 3l5.7-5.7C33.9 5.8 29.4 4 24 4 16.2 4 9.4 8.4 6.1 14.8l6.7 5.2c1.6-4.7 6-8.2 11.2-8.2z"/></svg></span></div>
+       <div class="review-person"><img alt="Customer portrait of Robert" loading="lazy" src="images/customer-13.jpg"/><div><h3>Robert</h3><small>Local Guide &middot; 27 reviews</small></div><span class="google"><svg aria-label="Google" class="google-mark" role="img" viewbox="0 0 48 48"><path d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11c-.5 2.5-1.9 4.6-4 6v5h6.5c3.8-3.5 6.1-8.6 6.1-14.7z" fill="#4285F4"/><path d="M24 44c5.4 0 10-1.8 13.3-4.8l-6.5-5c-1.8 1.2-4.1 2-6.8 2-5.2 0-9.6-3.5-11.2-8.2H6.1v5.2C9.4 39.6 16.2 44 24 44z" fill="#34A853"/><path d="M12.8 28c-.4-1.2-.7-2.6-.7-4s.2-2.8.7-4v-5.2H6.1C4.7 17.6 4 20.7 4 24s.7 6.4 2.1 9.2l6.7-5.2z" fill="#FBBC05"/><path d="M24 11.8c2.9 0 5.5 1 7.6 3l5.7-5.7C33.9 5.8 29.4 4 24 4 16.2 4 9.4 8.4 6.1 14.8l6.7 5.2c1.6-4.7 6-8.2 11.2-8.2z" fill="#EA4335"/></svg></span></div>
        <div class="stars">&starf;&starf;&starf;&starf;&starf;</div>
        <p>The attention to detail and the welcoming atmosphere made my shopping experience truly enjoyable.</p>
       </article>
       <article class="review">
-       <div class="review-person"><img alt="Customer portrait of Olivia" loading="lazy" src="images/customer-47.jpg"/><div><h3>Olivia</h3><small>Local Guide &middot; 18 reviews</small></div><span class="google"><svg class="google-mark" viewBox="0 0 48 48" role="img" aria-label="Google"><path fill="#4285F4" d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11c-.5 2.5-1.9 4.6-4 6v5h6.5c3.8-3.5 6.1-8.6 6.1-14.7z"/><path fill="#34A853" d="M24 44c5.4 0 10-1.8 13.3-4.8l-6.5-5c-1.8 1.2-4.1 2-6.8 2-5.2 0-9.6-3.5-11.2-8.2H6.1v5.2C9.4 39.6 16.2 44 24 44z"/><path fill="#FBBC05" d="M12.8 28c-.4-1.2-.7-2.6-.7-4s.2-2.8.7-4v-5.2H6.1C4.7 17.6 4 20.7 4 24s.7 6.4 2.1 9.2l6.7-5.2z"/><path fill="#EA4335" d="M24 11.8c2.9 0 5.5 1 7.6 3l5.7-5.7C33.9 5.8 29.4 4 24 4 16.2 4 9.4 8.4 6.1 14.8l6.7 5.2c1.6-4.7 6-8.2 11.2-8.2z"/></svg></span></div>
+       <div class="review-person"><img alt="Customer portrait of Olivia" loading="lazy" src="images/customer-47.jpg"/><div><h3>Olivia</h3><small>Local Guide &middot; 18 reviews</small></div><span class="google"><svg aria-label="Google" class="google-mark" role="img" viewbox="0 0 48 48"><path d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11c-.5 2.5-1.9 4.6-4 6v5h6.5c3.8-3.5 6.1-8.6 6.1-14.7z" fill="#4285F4"/><path d="M24 44c5.4 0 10-1.8 13.3-4.8l-6.5-5c-1.8 1.2-4.1 2-6.8 2-5.2 0-9.6-3.5-11.2-8.2H6.1v5.2C9.4 39.6 16.2 44 24 44z" fill="#34A853"/><path d="M12.8 28c-.4-1.2-.7-2.6-.7-4s.2-2.8.7-4v-5.2H6.1C4.7 17.6 4 20.7 4 24s.7 6.4 2.1 9.2l6.7-5.2z" fill="#FBBC05"/><path d="M24 11.8c2.9 0 5.5 1 7.6 3l5.7-5.7C33.9 5.8 29.4 4 24 4 16.2 4 9.4 8.4 6.1 14.8l6.7 5.2c1.6-4.7 6-8.2 11.2-8.2z" fill="#EA4335"/></svg></span></div>
        <div class="stars">&starf;&starf;&starf;&starf;&starf;</div>
        <p>A lovely range of products and a smooth shopping experience. I found exactly what I needed.</p>
       </article>
       <article class="review">
-       <div class="review-person"><img alt="Customer portrait of Daniel" loading="lazy" src="images/customer-68.jpg"/><div><h3>Daniel</h3><small>Local Guide &middot; 34 reviews</small></div><span class="google"><svg class="google-mark" viewBox="0 0 48 48" role="img" aria-label="Google"><path fill="#4285F4" d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11c-.5 2.5-1.9 4.6-4 6v5h6.5c3.8-3.5 6.1-8.6 6.1-14.7z"/><path fill="#34A853" d="M24 44c5.4 0 10-1.8 13.3-4.8l-6.5-5c-1.8 1.2-4.1 2-6.8 2-5.2 0-9.6-3.5-11.2-8.2H6.1v5.2C9.4 39.6 16.2 44 24 44z"/><path fill="#FBBC05" d="M12.8 28c-.4-1.2-.7-2.6-.7-4s.2-2.8.7-4v-5.2H6.1C4.7 17.6 4 20.7 4 24s.7 6.4 2.1 9.2l6.7-5.2z"/><path fill="#EA4335" d="M24 11.8c2.9 0 5.5 1 7.6 3l5.7-5.7C33.9 5.8 29.4 4 24 4 16.2 4 9.4 8.4 6.1 14.8l6.7 5.2c1.6-4.7 6-8.2 11.2-8.2z"/></svg></span></div>
+       <div class="review-person"><img alt="Customer portrait of Daniel" loading="lazy" src="images/customer-68.jpg"/><div><h3>Daniel</h3><small>Local Guide &middot; 34 reviews</small></div><span class="google"><svg aria-label="Google" class="google-mark" role="img" viewbox="0 0 48 48"><path d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11c-.5 2.5-1.9 4.6-4 6v5h6.5c3.8-3.5 6.1-8.6 6.1-14.7z" fill="#4285F4"/><path d="M24 44c5.4 0 10-1.8 13.3-4.8l-6.5-5c-1.8 1.2-4.1 2-6.8 2-5.2 0-9.6-3.5-11.2-8.2H6.1v5.2C9.4 39.6 16.2 44 24 44z" fill="#34A853"/><path d="M12.8 28c-.4-1.2-.7-2.6-.7-4s.2-2.8.7-4v-5.2H6.1C4.7 17.6 4 20.7 4 24s.7 6.4 2.1 9.2l6.7-5.2z" fill="#FBBC05"/><path d="M24 11.8c2.9 0 5.5 1 7.6 3l5.7-5.7C33.9 5.8 29.4 4 24 4 16.2 4 9.4 8.4 6.1 14.8l6.7 5.2c1.6-4.7 6-8.2 11.2-8.2z" fill="#EA4335"/></svg></span></div>
        <div class="stars">&starf;&starf;&starf;&starf;&starf;</div>
        <p>Great quality and helpful service. The whole process was simple, and delivery was right on time.</p>
       </article>
      </div>
-     <div class="pagination" aria-label="Customer review pages">
-      <button class="active" type="button" aria-label="Show reviews 1 and 2"></button>
-      <button type="button" aria-label="Show reviews 2 and 3"></button>
-      <button type="button" aria-label="Show reviews 3 and 4"></button>
-      <button type="button" aria-label="Show reviews 4 and 1"></button>
+     <div aria-label="Customer review pages" class="pagination">
+      <button aria-label="Show reviews 1 and 2" class="active" type="button"></button>
+      <button aria-label="Show reviews 2 and 3" type="button"></button>
+      <button aria-label="Show reviews 3 and 4" type="button"></button>
+      <button aria-label="Show reviews 4 and 1" type="button"></button>
      </div>
     </section>
     <section class="service-areas section">
@@ -417,7 +404,7 @@
       </div>
      </div>
     </section>
-    <section class="closing-cta" id="contact">
+    <section class="closing-cta">
      <p>
       Discover your ideal everyday essentials &mdash; browse our curated collection
       <br/>
@@ -427,58 +414,8 @@
       Shop Now And Discover Your Next Favourite
      </a>
     </section>
-    <section aria-label="Featured products" class="products" id="products">
-     <article>
-      <img alt="Sneakers" loading="lazy" src="images/red-sneakers.jpg"/>
-      <h3>
-       Everyday Sneakers
-      </h3>
-      <p>
-       $89.00
-      </p>
-      <button class="add-cart" type="button">
-       Add to cart
-      </button>
-     </article>
-     <article>
-      <img alt="Watch" loading="lazy" src="images/watch.jpg"/>
-      <h3>
-       Classic Watch
-      </h3>
-      <p>
-       $120.00
-      </p>
-      <button class="add-cart" type="button">
-       Add to cart
-      </button>
-     </article>
-     <article>
-      <img alt="Headphones" loading="lazy" src="images/headphones.jpg"/>
-      <h3>
-       Wireless Headphones
-      </h3>
-      <p>
-       $74.00
-      </p>
-      <button class="add-cart" type="button">
-       Add to cart
-      </button>
-     </article>
-     <article>
-      <img alt="Chair" loading="lazy" src="images/chair.jpg"/>
-      <h3>
-       Modern Lounge Chair
-      </h3>
-      <p>
-       $199.00
-      </p>
-      <button class="add-cart" type="button">
-       Add to cart
-      </button>
-     </article>
-    </section>
    </main>
-   <footer>
+   <footer id="contact">
     <div class="footer-main">
      <a class="footer-logo" href="#home">
       HAVEN
@@ -532,15 +469,15 @@
      <span>
       &copy; 2026 HAVEN Store. All Rights Reserved.
      </span>
-     <div class="social-links" aria-label="Social media links">
-      <a class="social-link facebook-social" href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook">
-       <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#1877F2" d="M13.5 21v-8.2h2.8l.4-3.2h-3.2V7.5c0-.9.3-1.6 1.6-1.6h1.7V3.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H7.3v3.2h2.8V21h3.4z"/></svg>
+     <div aria-label="Social media links" class="social-links">
+      <a aria-label="Facebook" class="social-link facebook-social" href="https://www.facebook.com/" rel="noopener noreferrer" target="_blank" title="Facebook">
+       <svg aria-hidden="true" viewbox="0 0 24 24"><path d="M13.5 21v-8.2h2.8l.4-3.2h-3.2V7.5c0-.9.3-1.6 1.6-1.6h1.7V3.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H7.3v3.2h2.8V21h3.4z" fill="#1877F2"/></svg>
       </a>
-      <a class="social-link instagram-social" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
-       <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.6" cy="6.7" r="1.2" fill="currentColor"/></svg>
+      <a aria-label="Instagram" class="social-link instagram-social" href="https://www.instagram.com/" rel="noopener noreferrer" target="_blank" title="Instagram">
+       <svg aria-hidden="true" viewbox="0 0 24 24"><rect fill="none" height="18" rx="5" stroke="currentColor" stroke-width="2" width="18" x="3" y="3"/><circle cx="12" cy="12" fill="none" r="4" stroke="currentColor" stroke-width="2"/><circle cx="17.6" cy="6.7" fill="currentColor" r="1.2"/></svg>
       </a>
-      <a class="social-link linkedin-social" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
-       <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#0A66C2" d="M5.2 3.5a2.2 2.2 0 1 0 0 4.4 2.2 2.2 0 0 0 0-4.4ZM3.3 9.4h3.8v11.2H3.3zM9.2 9.4h3.6v1.5h.1a4 4 0 0 1 3.6-1.9c3.9 0 4.6 2.5 4.6 5.7v5.9h-3.8v-5.2c0-1.3 0-3-1.9-3s-2.2 1.4-2.2 2.9v5.3H9.2z"/></svg>
+      <a aria-label="LinkedIn" class="social-link linkedin-social" href="https://www.linkedin.com/" rel="noopener noreferrer" target="_blank" title="LinkedIn">
+       <svg aria-hidden="true" viewbox="0 0 24 24"><path d="M5.2 3.5a2.2 2.2 0 1 0 0 4.4 2.2 2.2 0 0 0 0-4.4ZM3.3 9.4h3.8v11.2H3.3zM9.2 9.4h3.6v1.5h.1a4 4 0 0 1 3.6-1.9c3.9 0 4.6 2.5 4.6 5.7v5.9h-3.8v-5.2c0-1.3 0-3-1.9-3s-2.2 1.4-2.2 2.9v5.3H9.2z" fill="#0A66C2"/></svg>
       </a>
      </div>
     </div>

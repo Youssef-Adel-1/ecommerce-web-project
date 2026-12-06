@@ -3,265 +3,209 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link href="css/products.css" rel="stylesheet"/>
-    <link href="css/style.css" rel="stylesheet"/>
-    <script defer="" src="js/products.js"></script>
-    <script defer="" src="js/main.js"></script>
+    <title>Products | HAVEN</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&family=Manrope:wght@400;500;600;700&family=Playfair+Display+SC&family=Playfair+Display:wght@400;600;700&family=Raleway:wght@400;700&display=swap" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+    <link href="css/products.css" rel="stylesheet">
+    <script defer src="js/main.js"></script>
+    <script defer src="js/products.js"></script>
 </head>
-<body>
+<body class="products-body">
 
-     <nav class="topbar">
-     <a class="brand" href="index.html">
-      HAVEN
-     </a>
-     <button aria-expanded="false" aria-label="Open menu" class="mobile-menu" type="button">
-      ☰
-     </button>
-     <div class="navlinks">
-      <a href="index.html">
-       Home
-      </a>
-      <a href="index.html#services">
-       Services
-      </a>
-      <a href="index.html#about">
-       About Us
-      </a>
-      <a href="#contact">
-       Contact Us
-      </a>
-      <a href="index.html#collections">
-       Collections
-      </a>
-     </div>
-     <div class="nav-right">
-  <button aria-label="Switch to dark theme" class="theme-toggle" title="Switch theme" type="button">
-    ☾
-  </button>
-  <a class="login-btn" href="login.html">
-    Login
-  </a>
-  <a class="book-btn" href="products.html">
-    Shop Now
-  </a>
-</div>
+    <nav class="topbar">
+        <a class="brand" href="index.html">HAVEN</a>
+        <button aria-expanded="false" aria-label="Open menu" class="mobile-menu" type="button">☰</button>
+        <div class="navlinks">
+            <a href="index.html">Home</a>
+            <a href="index.html#services">Services</a>
+            <a href="index.html#about">About Us</a>
+            <a href="#contact">Contact Us</a>
+            <a href="index.html#collections">Collections</a>
+        </div>
+        <div class="nav-right">
+            <button aria-label="Switch to dark theme" class="theme-toggle" title="Switch theme" type="button">☾</button>
+            <a class="login-btn" href="login.html">Login</a>
+            <a class="book-btn cart-nav-btn" href="cart.html">Cart (<span class="cart-count">0</span>)</a>
+        </div>
     </nav>
 
-    <article class="intro">
-        <h1>Featured products</h1>
-        <p>Explore our latest of everday essentails</p>
-    </article>
+    <main class="catalog-main">
+        <article class="intro">
+            <span class="kicker">Curated Collection</span>
+            <h1>Featured Products</h1>
+            <p>Explore our latest range of everyday essentials crafted for quality and convenience.</p>
+        </article>
 
-    <nav class="filter-bar" aria-label="Product-categories">
-    <button class="filter-btn active" data-filter="all">All</button>
-    <button class="filter-btn" data-filter="clothes">Clothes</button>
-    <button class="filter-btn" data-filter="kitchen">Kitchen</button>
-    <button class="filter-btn" data-filter="electronics">Electronics</button>
-  </nav>
+        <nav class="filter-bar" aria-label="Product categories">
+            <button class="filter-btn active" type="button" data-filter="all">All</button>
+            <button class="filter-btn" type="button" data-filter="fashion">Fashion</button>
+            <button class="filter-btn" type="button" data-filter="home">Home &amp; Kitchen</button>
+            <button class="filter-btn" type="button" data-filter="electronics">Electronics</button>
+        </nav>
 
-  <form class="search-bar" role="search" aria-label="Search products">
-    <input type="search" id="search-input" class="search-input"
-     placeholder="Search by product name">
-     <button type="submit"class="search-btn">Search</button>
+        <form class="search-bar" role="search" aria-label="Search products">
+            <input type="search" id="search-input" class="search-input" placeholder="Search by product name...">
+            <button type="submit" class="search-btn">Search</button>
+        </form>
 
+        <p id="no-results" class="no-results" hidden>No products match your search or selected category.</p>
 
-  </form>
+        <div class="products-page">
+            <article class="product-card" data-id="1" data-category="electronics">
+                <a class="product-link" href="product-details.html?id=airpods"><img src="images/AirPods.png" alt="AirPods Wireless"></a>
+                <span class="product-category">Electronics</span>
+                <a class="product-link" href="product-details.html?id=airpods"><h2 class="title">AirPods Wireless</h2></a>
+                <p>Bluetooth earbuds with active noise cancellation and all-day battery life.</p>
+                <div class="product-footer">
+                    <span class="product-price">$199.00</span>
+                    <button type="button" class="product-button">Add to Cart</button>
+                </div>
+            </article>
 
+            <article class="product-card" data-id="2" data-category="electronics">
+                <a class="product-link" href="product-details.html?id=camera"><img src="images/camera.jpg" alt="HD Camera"></a>
+                <span class="product-category">Electronics</span>
+                <a class="product-link" href="product-details.html?id=camera"><h2 class="title">HD Camera</h2></a>
+                <p>Sharp 4K video recording with 20x optical zoom in a compact body.</p>
+                <div class="product-footer">
+                    <span class="product-price">$120.00</span>
+                    <button type="button" class="product-button">Add to Cart</button>
+                </div>
+            </article>
 
-   <div class="products-page">
-    <div class="product-card" data-category="electronics">
-        <a class="product-link" href="product-details.html?id=airpods"><img src="images/AirPods.png" alt="AirPods"></a>
-        <span class="product-category">Electronics</span>
-        <a class="product-link" href="product-details.html?id=airpods"><h1 class="title">AirPods wireless</h1></a>
-        <p> bluetooth earbuds, Active noise cancellation</p>    
-        <div class="product-footer">
-          <span class="product-price">$199.00</span>
-          <button class="product-button">Add to Cart</button>
+            <article class="product-card" data-id="3" data-category="fashion">
+                <a class="product-link" href="product-details.html?id=watch"><img src="images/watch.jpg" alt="Classic Watch"></a>
+                <span class="product-category">Fashion</span>
+                <a class="product-link" href="product-details.html?id=watch"><h2 class="title">Classic Watch</h2></a>
+                <p>Timeless white-dial wristwatch with precision quartz movement.</p>
+                <div class="product-footer">
+                    <span class="product-price">$250.00</span>
+                    <button type="button" class="product-button">Add to Cart</button>
+                </div>
+            </article>
+
+            <article class="product-card" data-id="4" data-category="home">
+                <a class="product-link" href="product-details.html?id=chair"><img src="images/chair.jpg" alt="Modern Lounge Chair"></a>
+                <span class="product-category">Home &amp; Kitchen</span>
+                <a class="product-link" href="product-details.html?id=chair"><h2 class="title">Chair</h2></a>
+                <p>Sturdy wooden-frame chair built for everyday comfort in any room.</p>
+                <div class="product-footer">
+                    <span class="product-price">$50.00</span>
+                    <button type="button" class="product-button">Add to Cart</button>
+                </div>
+            </article>
+
+            <article class="product-card" data-id="5" data-category="electronics">
+                <a class="product-link" href="product-details.html?id=headphones"><img src="images/headphones.jpg" alt="Wireless Headphones"></a>
+                <span class="product-category">Electronics</span>
+                <a class="product-link" href="product-details.html?id=headphones"><h2 class="title">Wireless Headphones</h2></a>
+                <p>Over-ear wireless headphones with deep bass and 30-hour battery.</p>
+                <div class="product-footer">
+                    <span class="product-price">$99.00</span>
+                    <button type="button" class="product-button">Add to Cart</button>
+                </div>
+            </article>
+
+            <article class="product-card" data-id="6" data-category="fashion">
+                <a class="product-link" href="product-details.html?id=red-sneakers"><img src="images/red-sneakers.jpg" alt="Red Sneakers"></a>
+                <span class="product-category">Fashion</span>
+                <a class="product-link" href="product-details.html?id=red-sneakers"><h2 class="title">Red Sneakers</h2></a>
+                <p>Lightweight red running sneakers with cushioned soles and breathable mesh.</p>
+                <div class="product-footer">
+                    <span class="product-price">$199.00</span>
+                    <button type="button" class="product-button">Add to Cart</button>
+                </div>
+            </article>
+
+            <article class="product-card" data-id="7" data-category="home">
+                <a class="product-link" href="product-details.html?id=coffee-maker"><img src="images/CoffeMaker.png" alt="Coffee Maker"></a>
+                <span class="product-category">Home &amp; Kitchen</span>
+                <a class="product-link" href="product-details.html?id=coffee-maker"><h2 class="title">Coffee Maker</h2></a>
+                <p>Programmable 1.5L drip coffee maker with auto keep-warm plate.</p>
+                <div class="product-footer">
+                    <span class="product-price">$299.00</span>
+                    <button type="button" class="product-button">Add to Cart</button>
+                </div>
+            </article>
+
+            <article class="product-card" data-id="8" data-category="fashion">
+                <a class="product-link" href="product-details.html?id=shirt"><img src="images/Shirt.png" alt="Men Shirt"></a>
+                <span class="product-category">Fashion</span>
+                <a class="product-link" href="product-details.html?id=shirt"><h2 class="title">Men Shirt</h2></a>
+                <p>Soft 100% cotton tailored button-down shirt for smart or casual wear.</p>
+                <div class="product-footer">
+                    <span class="product-price">$120.00</span>
+                    <button type="button" class="product-button">Add to Cart</button>
+                </div>
+            </article>
+
+            <article class="product-card" data-id="9" data-category="electronics">
+                <a class="product-link" href="product-details.html?id=ps5"><img src="images/PS5.png" alt="PlayStation 5 Pro"></a>
+                <span class="product-category">Electronics</span>
+                <a class="product-link" href="product-details.html?id=ps5"><h2 class="title">PlayStation 5 Pro</h2></a>
+                <p>Ultra-fast 2TB SSD console delivering smooth 4K gaming up to 120 fps.</p>
+                <div class="product-footer">
+                    <span class="product-price">$399.00</span>
+                    <button type="button" class="product-button">Add to Cart</button>
+                </div>
+            </article>
+
+            <article class="product-card" data-id="10" data-category="home">
+                <a class="product-link" href="product-details.html?id=kettle"><img src="images/Kettle.png" alt="Electric Kettle"></a>
+                <span class="product-category">Home &amp; Kitchen</span>
+                <a class="product-link" href="product-details.html?id=kettle"><h2 class="title">Kettle</h2></a>
+                <p>Fast-boiling 1.7L electric kettle with automatic shut-off protection.</p>
+                <div class="product-footer">
+                    <span class="product-price">$60.00</span>
+                    <button type="button" class="product-button">Add to Cart</button>
+                </div>
+            </article>
         </div>
-    </div>
+    </main>
 
-    <div class="product-card" data-category="electronics">
-        <a class="product-link" href="product-details.html?id=camera"><img src="images/camera.jpg" alt="Camera"></a>
-        <span class="product-category">Electronics</span>
-        <a class="product-link" href="product-details.html?id=camera"><h1 class="title">HD Camera </h1></a>
-        <p> 4k video  20x zoom</p>
-        <div class="product-footer">
-          <span class="product-price">$120.00</span>
-          <button class="product-button">Add to Cart</button>
+    <footer id="contact">
+        <div class="footer-main">
+            <a class="footer-logo" href="index.html#home">HAVEN</a>
+            <div>
+                <a href="index.html#home">Home</a>
+                <a href="index.html#services">Services</a>
+                <a href="index.html#about">About Us</a>
+            </div>
+            <div>
+                <a href="#contact">Contact Us</a>
+                <a href="index.html#collections">Collections</a>
+                <a href="#contact">Privacy Policy</a>
+            </div>
+            <div>
+                <b>Contact Info</b>
+                <span>+20 100 555 7777</span>
+                <span>Alexandria, Egypt</span>
+            </div>
+            <div>
+                <span>hello@haven.store</span>
+                <span>support@haven.store</span>
+                <span>orders@haven.store</span>
+            </div>
         </div>
-    </div>
-
-    <div class="product-card" data-category="clothes">
-        <a class="product-link" href="product-details.html?id=watch"><img src="images/watch.jpg" alt="watch"></a>
-        <span class="product-category">clothes</span>
-        <a class="product-link" href="product-details.html?id=watch"><h1 class="title">Classic Watch </h1></a>
-        <p> classic white mercury battery watch </p>
-        <div class="product-footer">
-          <span class="product-price">$250.00</span>
-          <button class="product-button">Add to Cart</button>
+        <div class="copyright">
+            <span>&copy; 2026 HAVEN Store. All Rights Reserved.</span>
+            <div class="social-links" aria-label="Social media links">
+                <a class="social-link facebook-social" href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#1877F2" d="M13.5 21v-8.2h2.8l.4-3.2h-3.2V7.5c0-.9.3-1.6 1.6-1.6h1.7V3.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H7.3v3.2h2.8V21h3.4z"/></svg>
+                </a>
+                <a class="social-link instagram-social" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.6" cy="6.7" r="1.2" fill="currentColor"/></svg>
+                </a>
+                <a class="social-link linkedin-social" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#0A66C2" d="M5.2 3.5a2.2 2.2 0 1 0 0 4.4 2.2 2.2 0 0 0 0-4.4ZM3.3 9.4h3.8v11.2H3.3zM9.2 9.4h3.6v1.5h.1a4 4 0 0 1 3.6-1.9c3.9 0 4.6 2.5 4.6 5.7v5.9h-3.8v-5.2c0-1.3 0-3-1.9-3s-2.2 1.4-2.2 2.9v5.3H9.2z"/></svg>
+                </a>
+            </div>
         </div>
-    </div>
+    </footer>
 
-
-    <div class="product-card" data-category="kitchen">
-        <a class="product-link" href="product-details.html?id=chair"><img src="images/chair.jpg" alt="watch"></a>
-        <span class="product-category">Kitchen</span>
-        <a class="product-link" href="product-details.html?id=chair"><h1 class="title">Chair </h1></a>
-        <p></p>
-        
-        <div class="product-footer">
-          <span class="product-price">$50.00</span>
-          <button class="product-button">Add to Cart</button>
-        </div>
-    </div>
-
-
-    <div class="product-card" data-category="electronics">
-        <a class="product-link" href="product-details.html?id=headphones"><img src="images/headphones.jpg" alt="watch"></a>
-        <span class="product-category">Electronics</span>
-        <a class="product-link" href="product-details.html?id=headphones"><h1 class="title"> Wireless headphones </h1></a>
-        <p> </p>
-        <div class="product-footer">
-          <span class="product-price">$99.00</span>
-          <button class="product-button">Add to Cart</button>
-        </div>
-        
-    </div>
-
-    <div class="product-card" data-category="clothes">
-        <a class="product-link" href="product-details.html?id=red-sneakers"><img src="images/red-sneakers.jpg" ></a>
-        <span class="product-category">Clothes</span>
-        <a class="product-link" href="product-details.html?id=red-sneakers"><h1 class="title">Red Sneakers </h1></a>
-        <p> </p>
-        <div class="product-footer">
-          <span class="product-price">$199.00</span>
-          <button class="product-button">Add to Cart</button>
-        </div>
-        
-    </div>
-
-    <div class="product-card" data-category="kitchen">
-        <a class="product-link" href="product-details.html?id=coffee-maker"><img src="images/CoffeMaker.png"></a>
-        <span class="product-category">Kitchen</span>
-        <a class="product-link" href="product-details.html?id=coffee-maker"><h1 class="title">Coffe Maker  </h1></a>
-        <p> </p>
-        <div class="product-footer">
-          <span class="product-price">$299.00</span>
-          <button class="product-button">Add to Cart</button>
-        </div>
-        
-    </div>
-    <div class="product-card" data-category="clothes">
-        <a class="product-link" href="product-details.html?id=shirt"><img src="images/Shirt.png" ></a>
-        <span class="product-category">Clothes</span>
-        <a class="product-link" href="product-details.html?id=shirt"><h1 class="title">Men Shirt </h1></a>
-        <p> </p>
-
-        <div class="product-footer">
-          <span class="product-price">$120.00</span>
-          <button class="product-button">Add to Cart</button>
-        </div>
-        
-    </div>
-
-    <div class="product-card" data-category="electronics">
-        <a class="product-link" href="product-details.html?id=ps5"><img src="images/PS5.png" ></a>
-        <span class="product-category">Electronics</span>
-        <a class="product-link" href="product-details.html?id=ps5"><h1 class="title">Playstaion 5 pro </h1></a>
-        <p> </p>
-        <div class="product-footer">
-          <span class="product-price">$399.00</span>
-          <button class="product-button">Add to Cart</button>
-        </div>
-    </div>
-
-    
-    <div class="product-card" data-category="kitchen">
-        <a class="product-link" href="product-details.html?id=kettle"><img src="images/Kettle.png" ></a>
-        <span class="product-category">kitchen</span>
-        <a class="product-link" href="product-details.html?id=kettle"><h1 class="title">Kettle </h1></a>
-        <p> </p>
-
-        <div class="product-footer">
-          <span class="product-price">$60.00</span>
-          <button class="product-button">Add to Cart</button>
-        </div>
-        
-    </div>
-
-
-
-   </div> 
-
-
-   <footer id="contact">
-    <div class="footer-main">
-     <a class="footer-logo" href="index.html#home">
-      HAVEN
-     </a>
-     <div>
-      <a href="index.html#home">
-       Home
-      </a>
-      <a href="index.html#services">
-       Services
-      </a>
-      <a href="index.html#about">
-       About Us
-      </a>
-     </div>
-     <div>
-      <a href="#contact">
-       Contact Us
-      </a>
-      <a href="index.html#collections">
-       Collections
-      </a>
-      <a href="#contact">
-       Privacy Policy
-      </a>
-     </div>
-     <div>
-      <b>
-       Contact Info
-      </b>
-      <span>
-       +20 100 555 7777
-      </span>
-      <span>
-       Alexandria, Egypt
-      </span>
-     </div>
-     <div>
-      <span>
-       hello@haven.store
-      </span>
-      <span>
-       support@haven.store
-      </span>
-      <span>
-       orders@haven.store
-      </span>
-     </div>
-    </div>
-    <div class="copyright">
-     <span>
-      &copy; 2026 HAVEN Store. All Rights Reserved.
-     </span>
-     <div class="social-links" aria-label="Social media links">
-      <a class="social-link facebook-social" href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook">
-       <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#1877F2" d="M13.5 21v-8.2h2.8l.4-3.2h-3.2V7.5c0-.9.3-1.6 1.6-1.6h1.7V3.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H7.3v3.2h2.8V21h3.4z"/></svg>
-      </a>
-      <a class="social-link instagram-social" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
-       <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.6" cy="6.7" r="1.2" fill="currentColor"/></svg>
-      </a>
-      <a class="social-link linkedin-social" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
-       <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#0A66C2" d="M5.2 3.5a2.2 2.2 0 1 0 0 4.4 2.2 2.2 0 0 0 0-4.4ZM3.3 9.4h3.8v11.2H3.3zM9.2 9.4h3.6v1.5h.1a4 4 0 0 1 3.6-1.9c3.9 0 4.6 2.5 4.6 5.7v5.9h-3.8v-5.2c0-1.3 0-3-1.9-3s-2.2 1.4-2.2 2.9v5.3H9.2z"/></svg>
-      </a>
-     </div>
-    </div>
-   </footer>
+    <div aria-atomic="true" aria-live="polite" class="cart-toast" role="status"></div>
 
 </body>
 </html>
