@@ -30,6 +30,23 @@ To connect all pages together before the Back-End phase, use these exact keys:
 
 ---
 
+## ⚙️ Back-End Setup (Phase 2)
+Install **Node.js** (v20.19 or newer) and **MongoDB** (local, or a MongoDB Atlas connection string), then:
+
+1. `cd backend`
+2. Copy `.env.example` to `.env` and set your values:
+   - **`MONGO_URI`**: MongoDB connection string (default `mongodb://127.0.0.1:27017/haven`).
+   - **`PORT`**: API port (default `3000`).
+3. `npm install`
+4. `npm run seed` -> Clears the `products` collection and inserts the 10 products from `data.js`.
+5. `npm run dev` -> Starts the API on `http://localhost:3000` and restarts on file changes.
+
+- `backend/models/` -> Mongoose models (`Product.js`, `Order.js`)
+- `backend/data.js` -> Seed products (the 4 landing page cards have `featured: true`)
+- `backend/server.js` -> Express app, MongoDB connection and API routes
+
+---
+
 ## 🌿 Git Workflow Rules (Must Follow)
 1. **Never push directly to `main`**.
 2. Create your own branch for your assigned Issue (e.g., `landing-page`, `products-page`, `product-details`, `cart-page`).
