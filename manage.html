@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Products &amp; Orders | HAVEN</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&family=Manrope:wght@400;500;600;700&family=Playfair+Display+SC&family=Playfair+Display:wght@400;600;700&family=Raleway:wght@400;700&display=swap" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+    <link href="css/manage.css" rel="stylesheet">
+    <script defer src="js/main.js"></script>
+    <script defer src="js/manage.js"></script>
+</head>
+<body>
+    <nav class="topbar">
+        <a class="brand" href="index.html">HAVEN</a>
+        <button aria-expanded="false" aria-label="Open menu" class="mobile-menu" type="button">☰</button>
+        <div class="navlinks">
+            <a href="index.html">Home</a>
+            <a href="products.html">Products</a>
+            <a href="manage.html">Manage</a>
+        </div>
+        <div class="nav-right">
+            <button aria-label="Switch to dark theme" class="theme-toggle" title="Switch theme" type="button">☾</button>
+            <a class="login-btn" href="login.html">Login</a>
+            <a class="book-btn cart-nav-btn" href="cart.html">Cart (<span class="cart-count">0</span>)</a>
+        </div>
+    </nav>
+
+    <main class="manage-main">
+        <header class="manage-header">
+            <div>
+                <span class="kicker">Admin Dashboard</span>
+                <h1>Manage Catalog &amp; Orders</h1>
+                <p>Add, edit, or delete store products and review incoming customer orders.</p>
+            </div>
+            <a class="book-btn" href="products.html">View Storefront</a>
+        </header>
+
+        <div class="manage-grid">
+            <section class="manage-card" aria-label="Product form">
+                <h2 id="manage-form-title">Add New Product</h2>
+                <form id="manage-product-form" class="manage-form">
+                    <input type="hidden" id="prod-id">
+
+                    <div class="manage-field">
+                        <label for="prod-name">Product Name</label>
+                        <input type="text" id="prod-name" placeholder="e.g. Wireless Speaker" required>
+                    </div>
+
+                    <div class="manage-row-2">
+                        <div class="manage-field">
+                            <label for="prod-category">Category</label>
+                            <select id="prod-category" required>
+                                <option value="electronics">Electronics</option>
+                                <option value="fashion">Fashion</option>
+                                <option value="home">Home &amp; Kitchen</option>
+                            </select>
+                        </div>
+                        <div class="manage-field">
+                            <label for="prod-price">Price ($)</label>
+                            <input type="number" id="prod-price" min="0" step="0.01" placeholder="99.00" required>
+                        </div>
+                    </div>
+
+                    <div class="manage-row-2">
+                        <div class="manage-field">
+                            <label for="prod-image">Image Path or URL</label>
+                            <input type="text" id="prod-image" placeholder="images/AirPods.png" required>
+                        </div>
+                        <div class="manage-field">
+                            <label for="prod-rating">Rating (0 - 5)</label>
+                            <input type="number" id="prod-rating" min="0" max="5" step="0.1" value="4.5">
+                        </div>
+                    </div>
+
+                    <div class="manage-field">
+                        <label for="prod-description">Description</label>
+                        <textarea id="prod-description" rows="3" placeholder="Short description of the product..." required></textarea>
+                    </div>
+
+                    <label class="manage-checkbox">
+                        <input type="checkbox" id="prod-featured">
+                        <span>Show in Landing Page Featured Section</span>
+                    </label>
+
+                    <div class="manage-actions">
+                        <button type="submit" id="manage-submit-btn" class="manage-btn-primary">Add Product</button>
+                        <button type="button" id="manage-cancel-btn" class="manage-btn-secondary" hidden>Cancel Edit</button>
+                    </div>
+
+                    <p id="manage-feedback" class="manage-feedback" aria-live="polite"></p>
+                </form>
+            </section>
+
+            <section class="manage-card" aria-label="Products list">
+                <div class="manage-list-head">
+                    <h2>All Products</h2>
+                    <span id="manage-products-count" class="manage-count">0 products</span>
+                </div>
+                <div id="manage-products-list" class="manage-items">
+                    <p>Loading products...</p>
+                </div>
+            </section>
+        </div>
+
+        <section class="manage-card" aria-label="Orders list">
+            <div class="manage-list-head">
+                <h2>Customer Orders</h2>
+                <span id="manage-orders-count" class="manage-count">0 orders</span>
+            </div>
+            <div id="manage-orders-list" class="orders-table-wrap">
+                <p>Loading orders...</p>
+            </div>
+        </section>
+    </main>
+
+    <footer id="contact">
+        <div class="footer-main">
+            <a class="footer-logo" href="index.html#home">HAVEN</a>
+            <div class="footer-columns">
+                <section class="footer-col">
+                    <h3>Visit Us</h3>
+                    <p>142 El-Horreya Road,<br>Alexandria, Egypt</p>
+                </section>
+                <section class="footer-col">
+                    <h3>Contact</h3>
+                    <p><a href="tel:+201025689300">+20 10 256 89300</a><br><a href="mailto:support@havenstore.com">support@havenstore.com</a></p>
+                </section>
+                <section class="footer-col">
+                    <h3>Pages</h3>
+                    <div class="footer-links">
+                        <a href="index.html">Home</a>
+                        <a href="products.html">Products</a>
+                        <a href="cart.html">Cart</a>
+                        <a href="manage.html">Manage</a>
+                    </div>
+                </section>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 HAVEN. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

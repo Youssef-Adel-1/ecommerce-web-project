@@ -1,4 +1,5 @@
 document.addEventListener("DOMContentLoaded", () => {
+    const API_BASE = window.HAVEN?.API_BASE ?? (window.location.port === "3000" ? "" : "http://localhost:3000");
     const FREE_SHIPPING_THRESHOLD = 200;
     const FLAT_SHIPPING_FEE = 15;
     const PROMO_CODE = "HAVEN10";
@@ -133,16 +134,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
         cartItemsList.innerHTML = cart
             .map((item) => {
+                const itemId = String(item._id || item.id || "");
                 const qty = Math.max(1, Math.min(10, Number(item.quantity) || 1));
                 const lineTotal = Number(item.price) * qty;
                 return `
-                    <article class="cart-item" data-id="${Number(item.id)}">
-                        <a class="cart-item-img" href="product-details.html?id=${Number(item.id)}">
+                    <article class="cart-item" data-id="${escapeHtml(itemId)}">
+                        <a class="cart-item-img" href="product-details.html?id=${encodeURIComponent(itemId)}">
                             <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}">
                         </a>
                         <div class="cart-item-info">
                             <span class="cart-item-cat">${escapeHtml(item.category || "Item")}</span>
-                            <a class="cart-item-name" href="product-details.html?id=${Number(item.id)}">${escapeHtml(item.name)}</a>
+                            <a class="cart-item-name" href="product-details.html?id=${encodeURIComponent(itemId)}">${escapeHtml(item.name)}</a>
                             <span class="cart-item-unit">${formatPrice(item.price)} each</span>
                         </div>
                         <div class="cart-item-controls">
@@ -165,7 +167,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function updateItemQuantity(productId, nextQty) {
         const cart = window.HAVEN.getCart();
-        const item = cart.find((entry) => Number(entry.id) === Number(productId));
+        const item = cart.find((entry) => String(entry._id || entry.id) === String(productId));
         if (!item) return;
 
         const clamped = Math.max(1, Math.min(10, Number.parseInt(nextQty, 10) || 1));
@@ -176,8 +178,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function removeItem(productId) {
         const cart = window.HAVEN.getCart();
-        const removed = cart.find((entry) => Number(entry.id) === Number(productId));
-        const updated = cart.filter((entry) => Number(entry.id) !== Number(productId));
+        const removed = cart.find((entry) => String(entry._id || entry.id) === String(productId));
+        const updated = cart.filter((entry) => String(entry._id || entry.id) !== String(productId));
         window.HAVEN.saveCart(updated);
         renderCart();
         if (removed) {
@@ -188,7 +190,7 @@ document.addEventListener("DOMContentLoaded", () => {
     cartItemsList.addEventListener("click", (event) => {
         const card = event.target.closest(".cart-item");
         if (!card) return;
-        const id = Number(card.dataset.id);
+        const id = card.dataset.id;
         const input = card.querySelector(".qty-input");
 
         if (event.target.classList.contains("qty-minus")) {
@@ -209,7 +211,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (!event.target.classList.contains("qty-input")) return;
         const card = event.target.closest(".cart-item");
         if (!card) return;
-        updateItemQuantity(Number(card.dataset.id), event.target.value);
+        updateItemQuantity(card.dataset.id, event.target.value);
     });
 
     clearCartBtn.addEventListener("click", () => {
@@ -265,7 +267,7 @@ document.addEventListener("DOMContentLoaded", () => {
         checkoutMessage.className = "checkout-message";
     }
 
-    checkoutForm.addEventListener("submit", (event) => {
+    checkoutForm.addEventListener("submit", async (event) => {
         event.preventDefault();
         clearCheckoutError();
 
@@ -324,26 +326,51 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         const totals = calculateTotals(cart);
-        const orderId = "#HVN-" + Math.floor(100000 + Math.random() * 900000);
         const fullAddress = `${address}, ${city}`;
 
-        let orders = [];
+        const orderPayload = {
+            customer: { name, email, phone, address, city },
+            items: cart.map((item) => ({
+                product: item._id || item.id,
+                name: item.name,
+                price: Number(item.price),
+                image: item.image,
+                quantity: Math.max(1, Math.min(10, Number(item.quantity) || 1))
+            })),
+            paymentMethod: payment,
+            promoCode: promoApplied ? PROMO_CODE : null,
+            totals: {
+                subtotal: totals.subtotal,
+                discount: totals.discount,
+                shipping: totals.shipping,
+                total: totals.total
+            }
+        };
+
+        const submitBtn = checkoutForm.querySelector('button[type="submit"]');
+        if (submitBtn) submitBtn.disabled = true;
+
+        let createdOrder;
         try {
-            orders = JSON.parse(localStorage.getItem("haven-orders")) || [];
+            const res = await fetch(`${API_BASE}/api/orders`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(orderPayload)
+            });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok) {
+                showCheckoutError(data.error || "Could not place your order. Please try again.");
+                return;
+            }
+            createdOrder = data;
         } catch {
-            orders = [];
+            showCheckoutError("Cannot reach the server. Please make sure the backend is running.");
+            return;
+        } finally {
+            if (submitBtn) submitBtn.disabled = false;
         }
 
-        orders.push({
-            orderId,
-            date: new Date().toISOString(),
-            customer: { name, email, phone, address: fullAddress },
-            paymentMethod: payment,
-            promoApplied: promoApplied ? PROMO_CODE : null,
-            items: cart,
-            totals
-        });
-        localStorage.setItem("haven-orders", JSON.stringify(orders));
+        const orderId = createdOrder.orderNumber || "#HVN-000000";
 
         window.HAVEN.saveCart([]);
         cartWorkspace.hidden = true;

@@ -1,4 +1,5 @@
 (function () {
+    const API_BASE = window.location.port === "3000" ? "" : "http://localhost:3000";
     const CART_KEY = "cart";
     const THEME_KEY = "haven-theme";
     const USER_KEY = "currentUser";
@@ -49,8 +50,9 @@
 
     function addToCart(product, quantity = 1) {
         const qty = Math.max(1, Math.min(MAX_ITEM_QTY, Number(quantity) || 1));
+        const productId = String(product._id || product.id || "");
         const cart = getCart();
-        const existing = cart.find((item) => Number(item.id) === Number(product.id));
+        const existing = cart.find((item) => String(item._id || item.id) === productId);
 
         let added = 0;
         let finalQuantity = 0;
@@ -64,7 +66,8 @@
             finalQuantity = qty;
             added = qty;
             cart.push({
-                id: Number(product.id),
+                id: productId,
+                _id: productId,
                 name: product.name,
                 price: Number(product.price),
                 image: product.image,
@@ -121,6 +124,7 @@
     }
 
     window.HAVEN = {
+        API_BASE,
         getCart,
         saveCart,
         getCartCount,
@@ -210,6 +214,29 @@
 
     updateCartBadges();
     updateAuthNav();
+
+    const featuredContainer = document.querySelector(".category-row#collections");
+    if (featuredContainer) {
+        fetch(`${API_BASE}/api/products?featured=true`)
+            .then((res) => (res.ok ? res.json() : Promise.reject(new Error("Failed to load featured products"))))
+            .then((products) => {
+                if (!Array.isArray(products) || products.length === 0) return;
+                featuredContainer.innerHTML = products
+                    .slice(0, 4)
+                    .map(
+                        (p) => `
+     <a aria-label="${p.name}" class="category" href="product-details.html?id=${encodeURIComponent(p._id)}">
+      <img alt="${p.name}" loading="lazy" src="${p.image}"/>
+      <span>${p.name}</span>
+     </a>`
+                    )
+                    .join("");
+            })
+            .catch(() => {
+                featuredContainer.innerHTML =
+                    '<p style="grid-column: 1 / -1; text-align: center; opacity: 0.75;">Unable to load featured products. Make sure the backend server is running.</p>';
+            });
+    }
 
     window.addEventListener("storage", () => {
         updateCartBadges();
