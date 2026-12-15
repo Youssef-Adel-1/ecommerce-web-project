@@ -2,6 +2,7 @@ require("dotenv").config();
 const express = require("express");
 const cors = require("cors");
 const mongoose = require("mongoose");
+const productRoutes = require("./routes/productRoutes");
 
 const PORT = process.env.PORT || 3000;
 const MONGO_URI = process.env.MONGO_URI || "mongodb://127.0.0.1:27017/haven";
@@ -12,6 +13,7 @@ app.use(cors());
 app.use(express.json());
 
 // API routes go here (/api/products, /api/orders)
+app.use("/api/products", productRoutes);
 
 mongoose
     .connect(MONGO_URI)
