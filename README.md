@@ -52,3 +52,26 @@ Install **Node.js** (v20.19 or newer) and **MongoDB** (local, or a MongoDB Atlas
 2. Create your own branch for your assigned Issue (e.g., `landing-page`, `products-page`, `product-details`, `cart-page`).
 3. Always run `git pull origin main` before starting work to get the latest updates.
 4. When finished, push your branch and open a **Pull Request (PR)** to merge into `main`.
+
+---
+
+## 🔌 Phase 2 API Routes & Frontend Integration
+
+Run everything from `backend/`: `npm install` → `npm run seed` → `npm run dev`,
+then open **http://localhost:3000** (the server also serves the frontend pages).
+
+| Method | Route | Purpose |
+|---|---|---|
+| GET | `/api/products` | All products. Filters: `?category=electronics\|fashion\|home`, `?featured=true` |
+| GET | `/api/products/:id` | One product (400 invalid id, 404 not found) |
+| POST | `/api/products` | Create product (used by Manage page) |
+| PUT | `/api/products/:id` | Update product (Manage page edit) |
+| DELETE | `/api/products/:id` | Delete product (Manage page) |
+| GET | `/api/orders` | All orders, newest first |
+| POST | `/api/orders` | Create order from checkout form; prices/totals calculated on the server |
+
+Frontend wiring (all data via `fetch()`, no hard-coded products):
+landing page featured cards (`js/home.js`), listing + category filter + search
+(`js/products.js`), details page (`js/details.js`), cart checkout form creating
+an order (`js/cart.js`), and `manage.html` for Add/Edit/Delete (`js/manage.js`).
+Shared helper: `js/api.js`.
