@@ -30,6 +30,9 @@ exports.getProducts = async (req, res) => {
             filter.category = category;
         }
 
+        if (req.query.featured === "true") filter.featured = true;
+        if (req.query.featured === "false") filter.featured = false;
+
         const products = await Product.find(filter);
         res.status(200).json(products);
     } catch (err) {

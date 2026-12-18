@@ -50,7 +50,8 @@
     function addToCart(product, quantity = 1) {
         const qty = Math.max(1, Math.min(MAX_ITEM_QTY, Number(quantity) || 1));
         const cart = getCart();
-        const existing = cart.find((item) => Number(item.id) === Number(product.id));
+        const productId = String(product._id || product.id);
+        const existing = cart.find((item) => String(item.id) === productId);
 
         let added = 0;
         let finalQuantity = 0;
@@ -64,11 +65,12 @@
             finalQuantity = qty;
             added = qty;
             cart.push({
-                id: Number(product.id),
+                id: productId,
                 name: product.name,
                 price: Number(product.price),
                 image: product.image,
                 category: product.category,
+                slug: product.slug || "",
                 quantity: finalQuantity
             });
         }

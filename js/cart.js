@@ -136,13 +136,13 @@ document.addEventListener("DOMContentLoaded", () => {
                 const qty = Math.max(1, Math.min(10, Number(item.quantity) || 1));
                 const lineTotal = Number(item.price) * qty;
                 return `
-                    <article class="cart-item" data-id="${Number(item.id)}">
-                        <a class="cart-item-img" href="product-details.html?id=${Number(item.id)}">
+                    <article class="cart-item" data-id="${escapeHtml(item.id)}">
+                        <a class="cart-item-img" href="product-details.html?id=${encodeURIComponent(item.id)}">
                             <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}">
                         </a>
                         <div class="cart-item-info">
                             <span class="cart-item-cat">${escapeHtml(item.category || "Item")}</span>
-                            <a class="cart-item-name" href="product-details.html?id=${Number(item.id)}">${escapeHtml(item.name)}</a>
+                            <a class="cart-item-name" href="product-details.html?id=${encodeURIComponent(item.id)}">${escapeHtml(item.name)}</a>
                             <span class="cart-item-unit">${formatPrice(item.price)} each</span>
                         </div>
                         <div class="cart-item-controls">
@@ -165,7 +165,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function updateItemQuantity(productId, nextQty) {
         const cart = window.HAVEN.getCart();
-        const item = cart.find((entry) => Number(entry.id) === Number(productId));
+        const item = cart.find((entry) => String(entry.id) === String(productId));
         if (!item) return;
 
         const clamped = Math.max(1, Math.min(10, Number.parseInt(nextQty, 10) || 1));
@@ -176,8 +176,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function removeItem(productId) {
         const cart = window.HAVEN.getCart();
-        const removed = cart.find((entry) => Number(entry.id) === Number(productId));
-        const updated = cart.filter((entry) => Number(entry.id) !== Number(productId));
+        const removed = cart.find((entry) => String(entry.id) === String(productId));
+        const updated = cart.filter((entry) => String(entry.id) !== String(productId));
         window.HAVEN.saveCart(updated);
         renderCart();
         if (removed) {
@@ -188,7 +188,7 @@ document.addEventListener("DOMContentLoaded", () => {
     cartItemsList.addEventListener("click", (event) => {
         const card = event.target.closest(".cart-item");
         if (!card) return;
-        const id = Number(card.dataset.id);
+        const id = card.dataset.id;
         const input = card.querySelector(".qty-input");
 
         if (event.target.classList.contains("qty-minus")) {
@@ -209,7 +209,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (!event.target.classList.contains("qty-input")) return;
         const card = event.target.closest(".cart-item");
         if (!card) return;
-        updateItemQuantity(Number(card.dataset.id), event.target.value);
+        updateItemQuantity(card.dataset.id, event.target.value);
     });
 
     clearCartBtn.addEventListener("click", () => {
@@ -265,7 +265,7 @@ document.addEventListener("DOMContentLoaded", () => {
         checkoutMessage.className = "checkout-message";
     }
 
-    checkoutForm.addEventListener("submit", (event) => {
+    checkoutForm.addEventListener("submit", async (event) => {
         event.preventDefault();
         clearCheckoutError();
 
@@ -323,28 +323,23 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         }
 
-        const totals = calculateTotals(cart);
-        const orderId = "#HVN-" + Math.floor(100000 + Math.random() * 900000);
-        const fullAddress = `${address}, ${city}`;
-
-        let orders = [];
+        // Second collection: create the order in MongoDB via the API.
+        // Prices/totals are recalculated on the server from the database.
+        let order;
         try {
-            orders = JSON.parse(localStorage.getItem("haven-orders")) || [];
-        } catch {
-            orders = [];
+            order = await window.HAVEN_API.createOrder({
+                customer: { name, email, phone, address, city },
+                items: cart.map((item) => ({ product: item.id, quantity: item.quantity })),
+                paymentMethod: payment,
+                promoCode: promoApplied ? PROMO_CODE : null
+            });
+        } catch (err) {
+            showCheckoutError("Could not place your order: " + err.message +
+                " (If your cart is old, clear it and add the products again.)");
+            return;
         }
 
-        orders.push({
-            orderId,
-            date: new Date().toISOString(),
-            customer: { name, email, phone, address: fullAddress },
-            paymentMethod: payment,
-            promoApplied: promoApplied ? PROMO_CODE : null,
-            items: cart,
-            totals
-        });
-        localStorage.setItem("haven-orders", JSON.stringify(orders));
-
+        const fullAddress = `${address}, ${city}`;
         window.HAVEN.saveCart([]);
         cartWorkspace.hidden = true;
         clearCartBtn.hidden = true;
@@ -352,14 +347,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
         document.getElementById("confirm-title").textContent = `Thank you, ${name}!`;
         document.getElementById("confirm-subtitle").textContent =
-            `A confirmation has been prepared for ${email}. Your order is on its way.`;
-        document.getElementById("confirm-order-id").textContent = orderId;
+            `Your order was saved. A confirmation has been prepared for ${email}.`;
+        document.getElementById("confirm-order-id").textContent = order.orderNumber;
         document.getElementById("confirm-address").textContent = fullAddress;
-        document.getElementById("confirm-payment").textContent = payment;
-        document.getElementById("confirm-total").textContent = formatPrice(totals.total);
+        document.getElementById("confirm-payment").textContent = order.paymentMethod;
+        document.getElementById("confirm-total").textContent = formatPrice(order.totals.total);
 
         orderConfirmation.hidden = false;
-        window.HAVEN.showToast(`Order ${orderId} placed successfully!`);
+        window.HAVEN.showToast(`Order ${order.orderNumber} placed successfully!`);
         window.scrollTo({ top: 0, behavior: "smooth" });
     });
 
