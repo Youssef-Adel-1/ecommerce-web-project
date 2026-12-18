@@ -1,94 +1,56 @@
+// Listing page: products come from GET /api/products (category filter is
+// done by the API), search filters the loaded list. No hard-coded data.
 document.addEventListener("DOMContentLoaded", () => {
+    const grid = document.getElementById("products-grid");
     const filterButtons = document.querySelectorAll(".filter-btn");
-    const productCards = document.querySelectorAll(".product-card");
     const searchForm = document.querySelector(".search-bar");
     const searchInput = document.getElementById("search-input");
     const noResults = document.getElementById("no-results");
-
     let activeCategory = "all";
+    let loadedProducts = [];
 
-    function setActiveCategory(category) {
-        const valid = Array.from(filterButtons).some(
-            (btn) => btn.dataset.filter === category
-        );
-        activeCategory = valid ? category : "all";
-
-        filterButtons.forEach((btn) => {
-            btn.classList.toggle("active", btn.dataset.filter === activeCategory);
-        });
+    function render() {
+        const term = (searchInput?.value || "").trim().toLowerCase();
+        const visible = loadedProducts.filter((p) =>
+            !term || p.name.toLowerCase().includes(term) ||
+            (p.description || "").toLowerCase().includes(term));
+        grid.innerHTML = visible.map(window.HAVEN_API.productCardHtml).join("");
+        const byId = {};
+        visible.forEach((p) => { byId[p._id] = p; });
+        window.HAVEN_API.bindAddToCart(grid, byId);
+        if (noResults) noResults.hidden = visible.length > 0;
     }
 
-    function filterProducts() {
-        const searchTerm = (searchInput?.value || "").trim().toLowerCase();
-        let visibleCount = 0;
-
-        productCards.forEach((card) => {
-            const cardCategory = card.dataset.category || "";
-            const title = (card.querySelector(".title")?.textContent || "").toLowerCase();
-            const desc = (card.querySelector("p")?.textContent || "").toLowerCase();
-
-            const matchesCategory =
-                activeCategory === "all" || cardCategory === activeCategory;
-            const matchesSearch =
-                searchTerm === "" ||
-                title.includes(searchTerm) ||
-                desc.includes(searchTerm);
-
-            const isVisible = matchesCategory && matchesSearch;
-            card.classList.toggle("hidden", !isVisible);
-            if (isVisible) visibleCount += 1;
-        });
-
-        if (noResults) {
-            noResults.hidden = visibleCount > 0;
+    async function load(category) {
+        grid.innerHTML = "<p>Loading products...</p>";
+        try {
+            loadedProducts = await window.HAVEN_API.getProducts(category);
+            render();
+        } catch (err) {
+            loadedProducts = [];
+            grid.innerHTML = "<p>Could not load products: " +
+                window.HAVEN_API.escapeHtml(err.message) + "</p>";
+            if (noResults) noResults.hidden = true;
         }
     }
 
+    function setActiveCategory(category) {
+        const valid = Array.from(filterButtons).some((b) => b.dataset.filter === category);
+        activeCategory = valid ? category : "all";
+        filterButtons.forEach((b) =>
+            b.classList.toggle("active", b.dataset.filter === activeCategory));
+    }
+
     const params = new URLSearchParams(window.location.search);
-    const initialCategory = (params.get("category") || "all").toLowerCase();
-    setActiveCategory(initialCategory);
-    filterProducts();
+    setActiveCategory((params.get("category") || "all").toLowerCase());
+    load(activeCategory);
 
     filterButtons.forEach((button) => {
         button.addEventListener("click", () => {
             setActiveCategory(button.dataset.filter);
-            filterProducts();
+            load(activeCategory);
         });
     });
-
-    searchForm?.addEventListener("submit", (event) => {
-        event.preventDefault();
-        filterProducts();
-    });
-
-    searchInput?.addEventListener("input", filterProducts);
-
-    productCards.forEach((card) => {
-        const addBtn = card.querySelector(".product-button");
-        if (!addBtn) return;
-
-        addBtn.addEventListener("click", () => {
-            const id = Number(card.dataset.id);
-            const name = card.querySelector(".title")?.textContent.trim() || "Product";
-            const category =
-                card.querySelector(".product-category")?.textContent.trim() || "General";
-            const rawPrice = card.querySelector(".product-price")?.textContent || "0";
-            const price = Number.parseFloat(rawPrice.replace(/[^0-9.]/g, "")) || 0;
-            const image = card.querySelector("img")?.getAttribute("src") || "";
-
-            if (window.HAVEN) {
-                const result = window.HAVEN.addToCart(
-                    { id, name, price, image, category },
-                    1
-                );
-                if (result.added === 0) {
-                    window.HAVEN.showToast(
-                        `Maximum quantity (${result.maxQuantity}) reached for ${name}.`
-                    );
-                } else {
-                    window.HAVEN.showToast(`${name} added to your cart.`);
-                }
-            }
-        });
-    });
+    searchForm?.addEventListener("submit", (e) => { e.preventDefault(); render(); });
+    searchInput?.addEventListener("input", render);
 });
